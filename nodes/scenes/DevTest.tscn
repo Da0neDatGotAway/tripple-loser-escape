@@ -2,15 +2,20 @@
 
 [ext_resource type="Texture2D" uid="uid://bnhwb3rnceswx" path="res://addons/godot-prototype-texture/PNG/checker_512x512/checker_white_512x512.png" id="1_7gw7g"]
 [ext_resource type="Texture2D" uid="uid://dnfjq6xsotaxy" path="res://addons/godot-prototype-texture/PNG/checker_512x512/checker_yellow_512x512.png" id="2_yurmk"]
+[ext_resource type="Script" uid="uid://djuug6x7pvux6" path="res://scripts/triggers/teleport_trigger.gd" id="3_e4poy"]
 [ext_resource type="Script" uid="uid://c1hmc166c71hu" path="res://scripts/local_player_controller.gd" id="3_p3lj3"]
 [ext_resource type="Script" uid="uid://ctm2u3lcfe4b7" path="res://scripts/laser.gd" id="4_lw48u"]
 [ext_resource type="Texture2D" uid="uid://cg3t707mt1ves" path="res://addons/godot-prototype-texture/PNG/checker_512x512/checker_pink_512x512.png" id="4_u55js"]
+[ext_resource type="Script" uid="uid://bmqsjp8ah44o1" path="res://scripts/player.gd" id="6_e4poy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n8ijl"]
 size = Vector2(512, 512)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5ktgi"]
 size = Vector2(518, 518)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lw48u"]
+size = Vector2(31016, 2921)
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_lw48u"]
 friction = 0.0
@@ -26,7 +31,7 @@ height = 40.0
 [sub_resource type="SpriteFrames" id="SpriteFrames_iirti"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p3lj3"]
-size = Vector2(20, 11)
+size = Vector2(18, 11)
 
 [sub_resource type="BoxMesh" id="BoxMesh_p3lj3"]
 
@@ -67,6 +72,17 @@ shape = SubResource("RectangleShape2D_5ktgi")
 
 [node name="Node2D" type="Node2D" parent="RigidBody2D" unique_id=1777826226]
 
+[node name="WorldTelpeportTrigger" type="Area2D" parent="." unique_id=1130326105 node_paths=PackedStringArray("outputLocation")]
+position = Vector2(0, 2159)
+script = ExtResource("3_e4poy")
+outputLocation = NodePath("OutputLocation")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldTelpeportTrigger" unique_id=146337320]
+shape = SubResource("RectangleShape2D_lw48u")
+
+[node name="OutputLocation" type="Node2D" parent="WorldTelpeportTrigger" unique_id=1194794577]
+position = Vector2(0, -2268)
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=275421935]
 scale = Vector2(1, 3.623)
 
@@ -78,9 +94,16 @@ airForce = 50000
 resistance = 1000.0
 resistanceFalloff = 1400.0
 
-[node name="PlayerRigidbody" type="RigidBody2D" parent="Player" unique_id=1432737185]
+[node name="LaserRotationController" type="Node2D" parent="Player/LocalPlayerController" unique_id=1726247925 node_paths=PackedStringArray("laser_transform")]
+script = ExtResource("4_lw48u")
+contribution_p = 150
+contribution_d = 32
+laser_transform = NodePath("../../PlayerRigidbody/Laser")
+
+[node name="PlayerRigidbody" type="RigidBody2D" parent="Player" unique_id=1432737185 groups=["player"]]
 physics_material_override = SubResource("PhysicsMaterial_lw48u")
 lock_rotation = true
+script = ExtResource("6_e4poy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player/PlayerRigidbody" unique_id=1982733639]
 shape = SubResource("CapsuleShape2D_5s5da")
@@ -100,7 +123,6 @@ position = Vector2(0, 17.5)
 shape = SubResource("RectangleShape2D_p3lj3")
 
 [node name="Laser" type="Node2D" parent="Player/PlayerRigidbody" unique_id=1444252526]
-script = ExtResource("4_lw48u")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="Player/PlayerRigidbody/Laser" unique_id=1159182989]
 position = Vector2(19, 0)

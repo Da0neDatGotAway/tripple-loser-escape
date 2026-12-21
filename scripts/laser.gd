@@ -5,12 +5,14 @@ extends Node2D
 @export var drag := 0.0
 @export var targetRotation :=  0.0
 
+@export var laser_transform: Node2D
+
 var rotationalVelocity = 0.0
 
 var lastError := 0.0
 
 func _process(delta: float) -> void:
-	var error := angle_difference(self.global_rotation, targetRotation)
+	var error := angle_difference(laser_transform.global_rotation, targetRotation)
 	
 	var D := ((error - lastError)/delta) * contribution_d
 	
@@ -18,5 +20,5 @@ func _process(delta: float) -> void:
 	
 	lastError = error
 	
-	self.rotate(rotationalVelocity * delta)
+	laser_transform.rotate(rotationalVelocity * delta)
 	rotationalVelocity = move_toward(rotationalVelocity, 0, drag * delta)

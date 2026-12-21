@@ -15,10 +15,10 @@ extends Node2D
 
 @onready var playerBody := $"../PlayerRigidbody"
 @onready var groundDetection := $"../PlayerRigidbody/JumpBox"
-@onready var laser := $"../PlayerRigidbody/Laser"
+@onready var laser := $LaserRotationController
 
 func _process(delta: float) -> void:
-	var mouseDir: Vector2 = get_global_mouse_position() - laser.global_position
+	var mouseDir: Vector2 = get_global_mouse_position() - laser.laser_transform.global_position
 	laser.drag = move_toward(laser.drag, 0, resistanceFalloff * delta)
 	laser.targetRotation = Vector2.RIGHT.angle_to(mouseDir)
 
@@ -43,7 +43,7 @@ func _physics_process(delta: float) -> void:
 		playerBody.linear_velocity = playerBody.linear_velocity + (direction * (groundMoveSpeed if grounded else airMoveSpeed) * delta)
 
 	if Input.is_action_pressed("fire_1"):
-		playerBody.apply_force(laser.global_transform.x * -(groundForce if grounded else airForce) * delta)
+		playerBody.apply_force(laser.laser_transform.global_transform.x * -(groundForce if grounded else airForce) * delta)
 		laser.drag = resistance
 
 func isOnGround() -> bool:

@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://b0pnfvdbg70ks"]
+
+[ext_resource type="Script" uid="uid://vnqm150ra2tj" path="res://scripts/ui/host_menu.gd" id="1_4c5hv"]
+[ext_resource type="Script" uid="uid://cy006uvidc4y" path="res://addons/tube/tube_client.gd" id="1_ajk4y"]
+[ext_resource type="PackedScene" uid="uid://cnxsama336vjd" path="res://nodes/ui/lobby_menu.tscn" id="2_v22fw"]
+[ext_resource type="Resource" uid="uid://be1nxo00dwx17" path="res://TubeContext.tres" id="2_vvole"]
+
+[node name="MainMenu" type="Node2D" unique_id=432150954]
+
+[node name="Container" type="Control" parent="." unique_id=1515181718]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4c5hv")
+
+[node name="MainMenu" type="VBoxContainer" parent="Container" unique_id=1836388674]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -100.0
+offset_right = 50.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="Container/MainMenu" unique_id=1644949778]
+layout_mode = 2
+theme_override_constants/outline_size = 4
+text = "Host Game"
+
+[node name="LobbyMenu" parent="Container" unique_id=862404249 instance=ExtResource("2_v22fw")]
+layout_mode = 0
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=208449746]
+
+[node name="TubeClient" type="Node" parent="." unique_id=2072385657]
+script = ExtResource("1_ajk4y")
+context = ExtResource("2_vvole")
+peer_signaling_max_attempts = 5
+metadata/_custom_type_script = "uid://cy006uvidc4y"

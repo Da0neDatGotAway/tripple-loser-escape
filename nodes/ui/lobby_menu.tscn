@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cnxsama336vjd"]
+
+[ext_resource type="Script" uid="uid://bdwq2nu3ax0vs" path="res://scripts/ui/lobby_menu.gd" id="1_61hxw"]
+
+[node name="LobbyMenu" type="VBoxContainer" unique_id=862404249]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_61hxw")
+
+[node name="Label" type="Label" parent="." unique_id=1743101834]
+layout_mode = 2
