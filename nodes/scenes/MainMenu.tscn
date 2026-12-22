@@ -7,7 +7,7 @@
 
 [node name="MainMenu" type="Node2D" unique_id=432150954]
 
-[node name="Container" type="Control" parent="." unique_id=1515181718 node_paths=PackedStringArray("tubeClient", "mainMenu")]
+[node name="Container" type="Control" parent="." unique_id=1515181718 node_paths=PackedStringArray("tubeClient", "mainMenu", "joinPanel", "sessionEntry")]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -23,6 +23,8 @@ grow_vertical = 2
 script = ExtResource("1_4c5hv")
 tubeClient = NodePath("../TubeClient")
 mainMenu = NodePath("MainMenu")
+joinPanel = NodePath("JoinPanel")
+sessionEntry = NodePath("JoinPanel/Panel/VBoxContainer/SessionEntry")
 lobbyMenuResource = ExtResource("2_v22fw")
 
 [node name="MainMenu" type="VBoxContainer" parent="Container" unique_id=1836388674]
@@ -48,10 +50,56 @@ text = "Host Game"
 layout_mode = 2
 text = "Join Game"
 
-[node name="TextEdit" type="TextEdit" parent="Container" unique_id=638322331]
-layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+[node name="JoinPanel" type="VBoxContainer" parent="Container" unique_id=1516122134]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Panel" type="ColorRect" parent="Container/JoinPanel" unique_id=291776072]
+custom_minimum_size = Vector2(9999, 9999)
+layout_mode = 2
+color = Color(0.24313726, 0.24313726, 0.23529412, 0.85490197)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Container/JoinPanel/Panel" unique_id=592559235]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -109.0
+offset_top = -56.0
+offset_right = 111.0
+offset_bottom = 55.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="SessionEntry" type="TextEdit" parent="Container/JoinPanel/Panel/VBoxContainer" unique_id=638322331]
+custom_maximum_size = Vector2(-1, 40)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/caret_background_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_placeholder_color = Color(0.234375, 0.234375, 0.234375, 0.6)
+theme_override_colors/background_color = Color(1, 1, 1, 1)
+placeholder_text = "Enter Session ID"
+emoji_menu_enabled = false
+
+[node name="JoinButton" type="Button" parent="Container/JoinPanel/Panel/VBoxContainer" unique_id=1854167220]
+layout_mode = 2
+text = "Connect"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=208449746]
 
@@ -62,3 +110,5 @@ peer_signaling_max_attempts = 5
 metadata/_custom_type_script = "uid://cy006uvidc4y"
 
 [connection signal="pressed" from="Container/MainMenu/HostGameButton" to="Container" method="openHostGame"]
+[connection signal="pressed" from="Container/MainMenu/JoinGameButton" to="Container" method="openJoinMenu"]
+[connection signal="pressed" from="Container/JoinPanel/Panel/VBoxContainer/JoinButton" to="Container" method="openJoinGame"]
