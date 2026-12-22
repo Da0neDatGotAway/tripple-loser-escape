@@ -4,15 +4,23 @@ extends Node
 
 @export_category("MenuButtons")
 @export var mainMenu: CanvasItem
-@export var lobby_menu_resource: Resource
+@export var lobbyMenuResource: Resource
 
-var sessionDisplayBox
+var sessionMenu: CanvasItem
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+func openHostGame():
+	
+	mainMenu.hide()
+	
+	sessionMenu = lobbyMenuResource.instantiate()
+	sessionMenu.tubeClient = tubeClient
+	add_child(sessionMenu)
+	
+	tubeClient.create_session()
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func sessionClosed():
+	if(sessionMenu != null):
+		remove_child(sessionMenu)
+		sessionMenu.queue_free()
+	
+	mainMenu.show()

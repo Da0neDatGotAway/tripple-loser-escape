@@ -7,7 +7,7 @@
 
 [node name="MainMenu" type="Node2D" unique_id=432150954]
 
-[node name="Container" type="Control" parent="." unique_id=1515181718]
+[node name="Container" type="Control" parent="." unique_id=1515181718 node_paths=PackedStringArray("tubeClient", "mainMenu")]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -21,6 +21,9 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_4c5hv")
+tubeClient = NodePath("../TubeClient")
+mainMenu = NodePath("MainMenu")
+lobbyMenuResource = ExtResource("2_v22fw")
 
 [node name="MainMenu" type="VBoxContainer" parent="Container" unique_id=1836388674]
 layout_mode = 1
@@ -36,13 +39,19 @@ offset_bottom = 100.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Button" type="Button" parent="Container/MainMenu" unique_id=1644949778]
+[node name="HostGameButton" type="Button" parent="Container/MainMenu" unique_id=1644949778]
 layout_mode = 2
 theme_override_constants/outline_size = 4
 text = "Host Game"
 
-[node name="LobbyMenu" parent="Container" unique_id=862404249 instance=ExtResource("2_v22fw")]
+[node name="JoinGameButton" type="Button" parent="Container/MainMenu" unique_id=627300436]
+layout_mode = 2
+text = "Join Game"
+
+[node name="TextEdit" type="TextEdit" parent="Container" unique_id=638322331]
 layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=208449746]
 
@@ -51,3 +60,5 @@ script = ExtResource("1_ajk4y")
 context = ExtResource("2_vvole")
 peer_signaling_max_attempts = 5
 metadata/_custom_type_script = "uid://cy006uvidc4y"
+
+[connection signal="pressed" from="Container/MainMenu/HostGameButton" to="Container" method="openHostGame"]
