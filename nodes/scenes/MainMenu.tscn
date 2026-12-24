@@ -5,7 +5,7 @@
 
 [node name="MainMenu" type="Node2D" unique_id=1238467446]
 
-[node name="Container" type="Control" parent="." unique_id=381207599 node_paths=PackedStringArray("tubeClient", "mainMenu", "joinPanel", "sessionEntry")]
+[node name="Container" type="Control" parent="." unique_id=381207599 node_paths=PackedStringArray("mainMenu", "joinPanel", "sessionEntry")]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -19,7 +19,6 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_4c5hv")
-tubeClient = NodePath("")
 mainMenu = NodePath("MainMenu")
 joinPanel = NodePath("JoinPanel")
 sessionEntry = NodePath("JoinPanel/Panel/VBoxContainer/SessionEntry")

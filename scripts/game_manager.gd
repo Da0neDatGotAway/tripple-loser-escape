@@ -1,11 +1,12 @@
 extends Node
 
-enum GameState { DISABLED, HOST, JOIN }
+enum NetworkState { DISABLED, HOST, JOIN }
 
 @export var levelHolder: Node2D
+@export var playerHolder: Node2D
 @export var levels: Array[PackedScene]
 
-var gameState: GameState = GameState.DISABLED
+var networkState: NetworkState = NetworkState.DISABLED
 var activeLevels: Array[int] = []
 
 func startHost():
@@ -14,16 +15,22 @@ func startHost():
 	
 func joinGame():
 	joinGameConfiguration()
-	
+
+func connectionError(_w, _s):
+	stop()
+
 func stop():
 	stopGameConfiguration()
 	for child in levelHolder.get_children():
 		levelHolder.remove_child(child)
 		child.queue_free()
 	activeLevels.clear()
+	for child in playerHolder.get_children():
+		playerHolder.remove_child(child)
+		child.queue_free()
 
 func peerConnected(peerID: int):
-	if gameState == GameState.HOST:
+	if networkState == NetworkState.HOST:
 		syncLevels.rpc(self.activeLevels)
 
 @rpc("authority", "reliable")
@@ -51,8 +58,8 @@ func syncLevels(hostsLevels: Array[int]):
 				nodeLevel.queue_free()
 
 func hostGameConfiguration():
-	gameState = GameState.HOST
+	networkState = NetworkState.HOST
 func joinGameConfiguration():
-	gameState = GameState.JOIN
+	networkState = NetworkState.JOIN
 func stopGameConfiguration():
-	gameState = GameState.DISABLED
+	networkState = NetworkState.DISABLED

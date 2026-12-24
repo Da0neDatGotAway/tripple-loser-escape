@@ -9,7 +9,8 @@ func _ready() -> void:
 func startServer() -> void:
 		if multiplayer.is_server():
 			# spawn for already-connected + future peers
-			multiplayer.peer_connected.connect(spawnPlayer)
+			if !(multiplayer.peer_connected.is_connected(spawnPlayer)):
+				multiplayer.peer_connected.connect(spawnPlayer)
 			# spawn the host's player
 			spawnPlayer(multiplayer.get_unique_id()) 
 

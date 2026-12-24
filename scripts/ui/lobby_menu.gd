@@ -1,13 +1,15 @@
-extends VBoxContainer
+extends Control
 
 @export var tubeClient: TubeClient
-
-@onready var lobbyID := $LobbyID
+@export_category("local")
+@export var lobbyID: Button
 
 var noClient := true
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("pause"):
+		toggleHide()
 	if noClient && tubeClient != null:
 		noClient = true
 		if tubeClient.state != 0:
@@ -22,3 +24,12 @@ func tubeSessionOpened() -> void:
 	if(tubeClient.session_joined.is_connected(tubeSessionOpened)):
 		tubeClient.session_joined.disconnect(tubeSessionOpened)
 	lobbyID.text = tubeClient.session_id
+	
+func closeGame() -> void:
+	tubeClient.leave_session()
+	
+func toggleHide() -> void:
+	if self.visible:
+		self.hide()
+		return
+	self.show()

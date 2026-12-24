@@ -10,9 +10,10 @@
 
 [node name="RootScene" type="Node2D" unique_id=965371560]
 
-[node name="GameManager" type="Node" parent="." unique_id=902822186 node_paths=PackedStringArray("levelHolder")]
+[node name="GameManager" type="Node" parent="." unique_id=902822186 node_paths=PackedStringArray("levelHolder", "playerHolder")]
 script = ExtResource("1_18h0h")
 levelHolder = NodePath("../LevelHolder")
+playerHolder = NodePath("../Players")
 levels = Array[PackedScene]([ExtResource("2_nhtcc")])
 
 [node name="LevelHolder" type="Node2D" parent="." unique_id=281694844]
@@ -39,6 +40,7 @@ players = NodePath("../Players")
 [node name="Container" parent="MainMenu" index="0" unique_id=381207599 node_paths=PackedStringArray("tubeClient")]
 tubeClient = NodePath("../../TubeClient")
 
+[connection signal="error_raised" from="TubeClient" to="GameManager" method="connectionError"]
 [connection signal="peer_connected" from="TubeClient" to="GameManager" method="peerConnected"]
 [connection signal="session_created" from="TubeClient" to="GameManager" method="startHost"]
 [connection signal="session_created" from="TubeClient" to="PlayerSpawner" method="startServer"]

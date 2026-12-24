@@ -3,27 +3,73 @@
 [ext_resource type="Script" uid="uid://bdwq2nu3ax0vs" path="res://scripts/ui/lobby_menu.gd" id="1_61hxw"]
 [ext_resource type="Script" uid="uid://inr047qb04y0" path="res://scripts/ui/click_copy_button.gd" id="2_ujb4j"]
 
-[node name="LobbyMenu" type="VBoxContainer" unique_id=862404249]
+[node name="LobbyMenu" type="ColorRect" unique_id=1295562608 node_paths=PackedStringArray("lobbyID")]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -36.5
-offset_top = -20.0
-offset_right = 36.5
-offset_bottom = 20.0
+offset_left = -49999.5
+offset_top = -49999.5
+offset_right = 49999.5
+offset_bottom = 49999.5
 grow_horizontal = 2
 grow_vertical = 2
+color = Color(0.2864583, 0.2864583, 0.2864583, 0.32941177)
 script = ExtResource("1_61hxw")
+lobbyID = NodePath("Panel/LobbyID")
 
-[node name="Label" type="Label" parent="." unique_id=105129096]
+[node name="Panel" type="VBoxContainer" parent="." unique_id=1980706189]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -41.5
+offset_top = -29.0
+offset_right = 41.5
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TopButtons" type="HBoxContainer" parent="Panel" unique_id=1225458554]
+layout_mode = 2
+
+[node name="ResumeButton" type="Button" parent="Panel/TopButtons" unique_id=1390459300]
+layout_mode = 2
+text = "Resume"
+
+[node name="SettingButton" type="MenuButton" parent="Panel/TopButtons" unique_id=1299735157]
+layout_mode = 2
+text = "Settings"
+item_count = 1
+popup/item_0/text = "(Unimplemented)"
+popup/item_0/id = 0
+
+[node name="Label" type="Label" parent="Panel" unique_id=105129096]
 layout_mode = 2
 text = "Lobby ID:"
+horizontal_alignment = 1
 
-[node name="LobbyID" type="Button" parent="." unique_id=407962122]
+[node name="LobbyID" type="Button" parent="Panel" unique_id=407962122]
 layout_mode = 2
 tooltip_text = "Click to copy"
 theme_override_constants/outline_size = 4
 text = "Loading..."
 script = ExtResource("2_ujb4j")
+
+[node name="PlayerList" type="PanelContainer" parent="Panel" unique_id=2117525769]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[node name="HBox" type="HBoxContainer" parent="Panel/PlayerList" unique_id=1274137330]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="ExitButton" type="Button" parent="Panel" unique_id=1397449947]
+layout_mode = 2
+text = "Exit To Menu"
+
+[connection signal="pressed" from="Panel/TopButtons/ResumeButton" to="." method="toggleHide"]
+[connection signal="pressed" from="Panel/ExitButton" to="." method="closeGame"]

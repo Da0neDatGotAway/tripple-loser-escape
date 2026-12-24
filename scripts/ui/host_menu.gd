@@ -12,6 +12,7 @@ var sessionMenu: CanvasItem
 
 func _ready() -> void:
 	tubeClient.error_raised.connect(sessionError)
+	tubeClient.session_left.connect(sessionClosed)
 
 func openHostGame():
 	
