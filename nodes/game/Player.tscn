@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://ctm2u3lcfe4b7" path="res://scripts/laser.gd" id="2_jxv02"]
 [ext_resource type="Script" uid="uid://bmqsjp8ah44o1" path="res://scripts/player.gd" id="3_u3xb6"]
 [ext_resource type="Texture2D" uid="uid://cg3t707mt1ves" path="res://addons/godot-prototype-texture/PNG/checker_512x512/checker_pink_512x512.png" id="4_gfow3"]
+[ext_resource type="Script" uid="uid://csdd02hauschj" path="res://scripts/pennyloafers_sync.gd" id="6_u3xb6"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_lw48u"]
 friction = 0.0
@@ -23,6 +24,8 @@ height = 40.0
 size = Vector2(18, 11)
 
 [sub_resource type="BoxMesh" id="BoxMesh_p3lj3"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_gfow3"]
 
 [node name="Player" type="Node2D" unique_id=1874909592 node_paths=PackedStringArray("playerRigidbody")]
 script = ExtResource("1_jxv02")
@@ -71,3 +74,7 @@ position = Vector2(19, 0)
 scale = Vector2(15, 15)
 mesh = SubResource("BoxMesh_p3lj3")
 texture = ExtResource("4_gfow3")
+
+[node name="PhysicsSynchronizer" type="MultiplayerSynchronizer" parent="PlayerRigidbody" unique_id=1161083878]
+replication_config = SubResource("SceneReplicationConfig_gfow3")
+script = ExtResource("6_u3xb6")

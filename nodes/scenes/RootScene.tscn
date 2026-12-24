@@ -40,8 +40,8 @@ players = NodePath("../Players")
 tubeClient = NodePath("../../TubeClient")
 
 [connection signal="peer_connected" from="TubeClient" to="GameManager" method="peerConnected"]
-[connection signal="session_created" from="TubeClient" to="PlayerSpawner" method="startServer"]
 [connection signal="session_created" from="TubeClient" to="GameManager" method="startHost"]
+[connection signal="session_created" from="TubeClient" to="PlayerSpawner" method="startServer"]
 [connection signal="session_joined" from="TubeClient" to="GameManager" method="joinGame"]
 [connection signal="session_left" from="TubeClient" to="GameManager" method="stop"]
 

@@ -39,7 +39,7 @@ func openJoinGame():
 	
 	tubeClient.join_session(sessionEntry.text)
 
-func sessionError(w, s):
+func sessionError(_w, _s):
 	sessionClosed()
 
 func sessionClosed():
