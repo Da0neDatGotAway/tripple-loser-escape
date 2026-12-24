@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Triple Loser Escape"
-run/main_scene="uid://b0pnfvdbg70ks"
+run/main_scene="uid://bckvf2tjuvxpv"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 

@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bckvf2tjuvxpv"]
+
+[ext_resource type="PackedScene" uid="uid://b0pnfvdbg70ks" path="res://nodes/scenes/MainMenu.tscn" id="1_lnigq"]
+[ext_resource type="Script" uid="uid://cy006uvidc4y" path="res://addons/tube/tube_client.gd" id="3_18h0h"]
+[ext_resource type="Script" uid="uid://df2wre8heq0e3" path="res://scripts/player_spawner.gd" id="4_f5q27"]
+[ext_resource type="Resource" uid="uid://be1nxo00dwx17" path="res://TubeContext.tres" id="4_nhtcc"]
+[ext_resource type="PackedScene" uid="uid://cj8bd6xpxl8ge" path="res://nodes/game/Player.tscn" id="5_xr1dn"]
+
+[node name="RootScene" type="Node2D" unique_id=965371560]
+
+[node name="MainMenu" parent="." unique_id=1238467446 instance=ExtResource("1_lnigq")]
+
+[node name="Container" parent="MainMenu" index="0" unique_id=381207599 node_paths=PackedStringArray("tubeClient")]
+tubeClient = NodePath("../../TubeClient")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=208449746]
+
+[node name="Players" type="Node2D" parent="." unique_id=1019361125]
+
+[node name="TubeClient" type="Node" parent="." unique_id=2072385657]
+script = ExtResource("3_18h0h")
+context = ExtResource("4_nhtcc")
+peer_signaling_max_attempts = 5
+metadata/_custom_type_script = "uid://cy006uvidc4y"
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=890529156 node_paths=PackedStringArray("players")]
+_spawnable_scenes = PackedStringArray("uid://cj8bd6xpxl8ge")
+spawn_path = NodePath("../Players")
+script = ExtResource("4_f5q27")
+playerScene = ExtResource("5_xr1dn")
+players = NodePath("../Players")
+
+[connection signal="session_created" from="TubeClient" to="MultiplayerSpawner" method="startServer"]
+
+[editable path="MainMenu"]

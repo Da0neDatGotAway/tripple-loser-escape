@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://0mijsnixry5s"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_fjgtl"]
+
+[node name="Level0" type="Node2D" unique_id=656082085]
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=2119613333]
+position = Vector2(7.6293945e-06, 115)
+scale = Vector2(266, 17.5)
+mesh = SubResource("BoxMesh_fjgtl")

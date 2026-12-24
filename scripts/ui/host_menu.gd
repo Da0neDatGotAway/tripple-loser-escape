@@ -6,7 +6,7 @@ extends Node
 @export var mainMenu: CanvasItem
 @export var joinPanel: CanvasItem
 @export var sessionEntry: TextEdit
-@export var lobbyMenuResource: Resource
+@export var lobbyMenuResource: PackedScene
 
 var sessionMenu: CanvasItem
 

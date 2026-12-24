@@ -3,10 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://bnhwb3rnceswx" path="res://addons/godot-prototype-texture/PNG/checker_512x512/checker_white_512x512.png" id="1_7gw7g"]
 [ext_resource type="Texture2D" uid="uid://dnfjq6xsotaxy" path="res://addons/godot-prototype-texture/PNG/checker_512x512/checker_yellow_512x512.png" id="2_yurmk"]
 [ext_resource type="Script" uid="uid://djuug6x7pvux6" path="res://scripts/triggers/teleport_trigger.gd" id="3_e4poy"]
-[ext_resource type="Script" uid="uid://c1hmc166c71hu" path="res://scripts/local_player_controller.gd" id="3_p3lj3"]
-[ext_resource type="Script" uid="uid://ctm2u3lcfe4b7" path="res://scripts/laser.gd" id="4_lw48u"]
-[ext_resource type="Texture2D" uid="uid://cg3t707mt1ves" path="res://addons/godot-prototype-texture/PNG/checker_512x512/checker_pink_512x512.png" id="4_u55js"]
-[ext_resource type="Script" uid="uid://bmqsjp8ah44o1" path="res://scripts/player.gd" id="6_e4poy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n8ijl"]
 size = Vector2(512, 512)
@@ -16,24 +12,6 @@ size = Vector2(518, 518)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lw48u"]
 size = Vector2(31016, 2921)
-
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_lw48u"]
-friction = 0.0
-rough = true
-bounce = 999.0
-absorbent = true
-
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5s5da"]
-height = 40.0
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_iirti"]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_iirti"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_p3lj3"]
-size = Vector2(18, 11)
-
-[sub_resource type="BoxMesh" id="BoxMesh_p3lj3"]
 
 [node name="DevTest" type="Node2D" unique_id=676525725]
 
@@ -85,47 +63,3 @@ position = Vector2(0, -2268)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=275421935]
 scale = Vector2(1, 3.623)
-
-[node name="Player" type="Node2D" parent="." unique_id=461738605]
-
-[node name="LocalPlayerController" type="Node2D" parent="Player" unique_id=341797680]
-script = ExtResource("3_p3lj3")
-airForce = 50000
-resistance = 1000.0
-resistanceFalloff = 1400.0
-
-[node name="LaserRotationController" type="Node2D" parent="Player/LocalPlayerController" unique_id=1726247925 node_paths=PackedStringArray("laser_transform")]
-script = ExtResource("4_lw48u")
-contribution_p = 150
-contribution_d = 32
-laser_transform = NodePath("../../PlayerRigidbody/Laser")
-
-[node name="PlayerRigidbody" type="RigidBody2D" parent="Player" unique_id=1432737185 groups=["player"]]
-physics_material_override = SubResource("PhysicsMaterial_lw48u")
-lock_rotation = true
-script = ExtResource("6_e4poy")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/PlayerRigidbody" unique_id=1982733639]
-shape = SubResource("CapsuleShape2D_5s5da")
-
-[node name="DevTexture" type="MeshInstance2D" parent="Player/PlayerRigidbody" unique_id=1687087695]
-rotation = 3.1415927
-scale = Vector2(19.920258, 19.920258)
-mesh = SubResource("CapsuleMesh_iirti")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player/PlayerRigidbody" unique_id=48861088]
-sprite_frames = SubResource("SpriteFrames_iirti")
-
-[node name="JumpBox" type="Area2D" parent="Player/PlayerRigidbody" unique_id=1281663941]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/PlayerRigidbody/JumpBox" unique_id=697711894]
-position = Vector2(0, 17.5)
-shape = SubResource("RectangleShape2D_p3lj3")
-
-[node name="Laser" type="Node2D" parent="Player/PlayerRigidbody" unique_id=1444252526]
-
-[node name="MeshInstance2D" type="MeshInstance2D" parent="Player/PlayerRigidbody/Laser" unique_id=1159182989]
-position = Vector2(19, 0)
-scale = Vector2(15, 15)
-mesh = SubResource("BoxMesh_p3lj3")
-texture = ExtResource("4_u55js")
