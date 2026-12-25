@@ -2,12 +2,15 @@ extends Node
 
 enum NetworkState { DISABLED, HOST, JOIN }
 
+@export var tubeClient: TubeClient
 @export var levelHolder: Node2D
 @export var playerHolder: Node2D
 @export var levels: Array[PackedScene]
 
 var networkState: NetworkState = NetworkState.DISABLED
 var activeLevels: Array[int] = []
+
+var colors := [0,1,2]
 
 func startHost():
 	hostGameConfiguration()
@@ -29,9 +32,13 @@ func stop():
 		playerHolder.remove_child(child)
 		child.queue_free()
 
-func peerConnected(peerID: int):
+func peerConnected(_peerID: int):
 	if networkState == NetworkState.HOST:
 		syncLevels.rpc(self.activeLevels)
+		
+#func peerDisconnected(_peerID: int):
+#	if networkState == NetworkState.HOST:
+#		connectedPlayerCount -= 1
 
 @rpc("authority", "reliable")
 func syncLevels(hostsLevels: Array[int]):

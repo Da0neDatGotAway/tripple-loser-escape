@@ -42,6 +42,8 @@ tubeClient = NodePath("../../TubeClient")
 
 [connection signal="error_raised" from="TubeClient" to="GameManager" method="connectionError"]
 [connection signal="peer_connected" from="TubeClient" to="GameManager" method="peerConnected"]
+[connection signal="peer_connected" from="TubeClient" to="MainMenu/Container" method="peerConnected"]
+[connection signal="peer_disconnected" from="TubeClient" to="MainMenu/Container" method="peerDisconnected"]
 [connection signal="session_created" from="TubeClient" to="GameManager" method="startHost"]
 [connection signal="session_created" from="TubeClient" to="PlayerSpawner" method="startServer"]
 [connection signal="session_joined" from="TubeClient" to="GameManager" method="joinGame"]

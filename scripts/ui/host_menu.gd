@@ -8,6 +8,7 @@ extends Node
 @export var sessionEntry: TextEdit
 @export var lobbyMenuResource: PackedScene
 
+var connectedPlayerCount := 1
 var sessionMenu: CanvasItem
 
 func _ready() -> void:
@@ -43,7 +44,19 @@ func openJoinGame():
 func sessionError(_w, _s):
 	sessionClosed()
 
+func peerConnected(_peerID: int) -> void:
+	connectedPlayerCount += 1
+	if connectedPlayerCount >= 3:
+		tubeClient.refuse_new_connections = true
+		
+func peerDisconnected(_peerID: int) -> void:
+	connectedPlayerCount -= 1
+	if connectedPlayerCount <= 2:
+		tubeClient.refuse_new_connections = false
+
 func sessionClosed():
+	connectedPlayerCount = 1
+	tubeClient.refuse_new_connections = false
 	joinPanel.hide()
 	if(sessionMenu != null):
 		remove_child(sessionMenu)
