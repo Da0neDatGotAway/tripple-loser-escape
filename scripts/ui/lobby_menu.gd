@@ -1,10 +1,16 @@
+#I know that putting a random comment in a game jam game is not the correct place to put it, but I had family health issues come up. It sucks a lot. Scope has to be cut.
 extends Control
 
 @export var tubeClient: TubeClient
 @export_category("local")
 @export var lobbyID: Button
+@export var playerList: CanvasItem
+@export var playerEntry: PackedScene
 
 var noClient := true
+var playerHolder: Node2D = null
+
+var entryList: Dictionary[String, Node] = {}
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -17,6 +23,11 @@ func _process(_delta: float) -> void:
 		else:
 			tubeClient.session_created.connect(tubeSessionOpened)
 			tubeClient.session_joined.connect(tubeSessionOpened)
+	if playerHolder == null:
+		playerHolder = get_tree().root.get_child(0).playerHolder
+		
+		playerHolder.child_entered_tree.connect(addPlayerEntry)
+		playerHolder.child_exiting_tree.connect(removePlayerEntry)
 
 func tubeSessionOpened() -> void:
 	if(tubeClient.session_created.is_connected(tubeSessionOpened)):
@@ -24,6 +35,19 @@ func tubeSessionOpened() -> void:
 	if(tubeClient.session_joined.is_connected(tubeSessionOpened)):
 		tubeClient.session_joined.disconnect(tubeSessionOpened)
 	lobbyID.text = tubeClient.session_id
+	
+func addPlayerEntry(player: Node) -> void:
+	var adding = playerEntry.instantiate()
+	adding.playerName.text = "Player " + player.name
+	entryList[player.name] = adding
+	playerList.add_child(adding)
+	
+func removePlayerEntry(player: Node) -> void:
+	if entryList.has(player.name):
+		var removing = entryList[player.name]
+		entryList.erase(player.name)
+		playerList.remove_child(removing)
+		removing.queue_free()
 	
 func closeGame() -> void:
 	tubeClient.leave_session()

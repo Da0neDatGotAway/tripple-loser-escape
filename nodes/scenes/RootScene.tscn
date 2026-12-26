@@ -8,12 +8,10 @@
 [ext_resource type="Resource" uid="uid://be1nxo00dwx17" path="res://TubeContext.tres" id="4_nhtcc"]
 [ext_resource type="PackedScene" uid="uid://cj8bd6xpxl8ge" path="res://nodes/game/Player.tscn" id="5_xr1dn"]
 
-[node name="RootScene" type="Node2D" unique_id=965371560]
-
-[node name="GameManager" type="Node" parent="." unique_id=902822186 node_paths=PackedStringArray("levelHolder", "playerHolder")]
+[node name="GameManager" type="Node" unique_id=902822186 node_paths=PackedStringArray("levelHolder", "playerHolder")]
 script = ExtResource("1_18h0h")
-levelHolder = NodePath("../LevelHolder")
-playerHolder = NodePath("../Players")
+levelHolder = NodePath("LevelHolder")
+playerHolder = NodePath("Players")
 levels = Array[PackedScene]([ExtResource("2_nhtcc")])
 
 [node name="LevelHolder" type="Node2D" parent="." unique_id=281694844]
@@ -40,13 +38,13 @@ players = NodePath("../Players")
 [node name="Container" parent="MainMenu" index="0" unique_id=381207599 node_paths=PackedStringArray("tubeClient")]
 tubeClient = NodePath("../../TubeClient")
 
-[connection signal="error_raised" from="TubeClient" to="GameManager" method="connectionError"]
-[connection signal="peer_connected" from="TubeClient" to="GameManager" method="peerConnected"]
+[connection signal="error_raised" from="TubeClient" to="." method="connectionError"]
+[connection signal="peer_connected" from="TubeClient" to="." method="peerConnected"]
 [connection signal="peer_connected" from="TubeClient" to="MainMenu/Container" method="peerConnected"]
 [connection signal="peer_disconnected" from="TubeClient" to="MainMenu/Container" method="peerDisconnected"]
-[connection signal="session_created" from="TubeClient" to="GameManager" method="startHost"]
+[connection signal="session_created" from="TubeClient" to="." method="startHost"]
 [connection signal="session_created" from="TubeClient" to="PlayerSpawner" method="startServer"]
-[connection signal="session_joined" from="TubeClient" to="GameManager" method="joinGame"]
-[connection signal="session_left" from="TubeClient" to="GameManager" method="stop"]
+[connection signal="session_joined" from="TubeClient" to="." method="joinGame"]
+[connection signal="session_left" from="TubeClient" to="." method="stop"]
 
 [editable path="MainMenu"]
