@@ -1,5 +1,4 @@
 #From https://www.gdquest.com/library/laser_2d/ Thank you so much. You can also find a library of effects here https://github.com/gdquest-demos/godot-visual-effects/tree/master
-#Color(0.0, 0.823, 2.195) This is the color for the blue player
 extends RayCast2D
 
 ## Speed at which the laser extends when first fired, in pixels per second.

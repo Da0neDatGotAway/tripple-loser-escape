@@ -1,7 +1,7 @@
 extends RigidBody2D
 
 @export var localController: Node2D
-@export var networkSyncHertz: int = 60
+@export var laserVisual: Node
 
 func isLocalPlayer() -> bool:
 	if(localController != null && localController.process_mode != Node.PROCESS_MODE_DISABLED):
@@ -10,3 +10,6 @@ func isLocalPlayer() -> bool:
 
 func setLocal():
 	localController.process_mode = Node.PROCESS_MODE_INHERIT
+	
+func setColor(color: Color):
+	laserVisual.set_color(color)
