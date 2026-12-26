@@ -6,6 +6,11 @@ extends Control
 @export var lobbyID: Button
 @export var playerList: CanvasItem
 @export var playerEntry: PackedScene
+#This sucks but I don't know how else to do this. Rich text labels are not doing what I expect
+#additionally learning godot as I go so some things are way too hardcoded. Lobby size should be able to be defined in one place elsewhere and we just use that but whatever. It's tripple laser. It's not changing.
+@export var playerLabelStartText: String
+@export var PlayerLabel: Label
+@export var playerLabelEndText: String
 
 var noClient := true
 var playerHolder: Node2D = null
@@ -41,6 +46,7 @@ func addPlayerEntry(player: Node) -> void:
 	adding.playerName.text = "Player " + player.name
 	entryList[player.name] = adding
 	playerList.add_child(adding)
+	updatePlayerCountText()
 	
 func removePlayerEntry(player: Node) -> void:
 	if entryList.has(player.name):
@@ -48,6 +54,10 @@ func removePlayerEntry(player: Node) -> void:
 		entryList.erase(player.name)
 		playerList.remove_child(removing)
 		removing.queue_free()
+		updatePlayerCountText()
+		
+func updatePlayerCountText():
+	PlayerLabel.text = playerLabelStartText+str(entryList.size())+playerLabelEndText
 	
 func closeGame() -> void:
 	tubeClient.leave_session()
