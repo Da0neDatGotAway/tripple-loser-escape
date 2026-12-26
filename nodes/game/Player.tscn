@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://bmqsjp8ah44o1" path="res://scripts/player.gd" id="3_u3xb6"]
 [ext_resource type="Texture2D" uid="uid://cg3t707mt1ves" path="res://addons/godot-prototype-texture/PNG/checker_512x512/checker_pink_512x512.png" id="4_gfow3"]
 [ext_resource type="Script" uid="uid://csdd02hauschj" path="res://scripts/pennyloafers_sync.gd" id="6_u3xb6"]
+[ext_resource type="Script" uid="uid://1hf2xb35jvkm" path="res://scripts/player_head_stand.gd" id="7_gfow3"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_lw48u"]
 friction = 0.0
@@ -27,6 +28,9 @@ size = Vector2(18, 11)
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_gfow3"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u3xb6"]
+size = Vector2(18, 10)
+
 [node name="Player" type="Node2D" unique_id=1874909592 node_paths=PackedStringArray("playerRigidbody")]
 script = ExtResource("1_jxv02")
 playerRigidbody = NodePath("PlayerRigidbody")
@@ -45,6 +49,7 @@ contribution_d = 32
 laser_transform = NodePath("../../PlayerRigidbody/Laser")
 
 [node name="PlayerRigidbody" type="RigidBody2D" parent="." unique_id=2022397702 node_paths=PackedStringArray("localController") groups=["player"]]
+collision_mask = 3
 physics_material_override = SubResource("PhysicsMaterial_lw48u")
 lock_rotation = true
 script = ExtResource("3_u3xb6")
@@ -78,3 +83,13 @@ texture = ExtResource("4_gfow3")
 [node name="PhysicsSynchronizer" type="MultiplayerSynchronizer" parent="PlayerRigidbody" unique_id=1161083878]
 replication_config = SubResource("SceneReplicationConfig_gfow3")
 script = ExtResource("6_u3xb6")
+
+[node name="PlayerHeadStand" type="AnimatableBody2D" parent="." unique_id=2018042656 node_paths=PackedStringArray("followRigidbody")]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("7_gfow3")
+followRigidbody = NodePath("../PlayerRigidbody")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerHeadStand" unique_id=19265801]
+position = Vector2(0, -15)
+shape = SubResource("RectangleShape2D_u3xb6")
