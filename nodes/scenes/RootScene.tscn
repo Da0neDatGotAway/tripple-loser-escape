@@ -46,5 +46,6 @@ tubeClient = NodePath("../../TubeClient")
 [connection signal="session_created" from="TubeClient" to="PlayerSpawner" method="startServer"]
 [connection signal="session_joined" from="TubeClient" to="." method="joinGame"]
 [connection signal="session_left" from="TubeClient" to="." method="stop"]
+[connection signal="session_left" from="TubeClient" to="PlayerSpawner" method="stopServer"]
 
 [editable path="MainMenu"]
