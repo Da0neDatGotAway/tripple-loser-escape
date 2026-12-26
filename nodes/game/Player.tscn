@@ -2,11 +2,18 @@
 
 [ext_resource type="Script" uid="uid://c1hmc166c71hu" path="res://scripts/local_player_controller.gd" id="1_0fp0d"]
 [ext_resource type="Script" uid="uid://3xtdevsd0pw6" path="res://scripts/player_root.gd" id="1_jxv02"]
-[ext_resource type="Script" uid="uid://ctm2u3lcfe4b7" path="res://scripts/laser.gd" id="2_jxv02"]
+[ext_resource type="Script" uid="uid://ctm2u3lcfe4b7" path="res://scripts/laser_controller.gd" id="2_jxv02"]
 [ext_resource type="Script" uid="uid://bmqsjp8ah44o1" path="res://scripts/player.gd" id="3_u3xb6"]
-[ext_resource type="Texture2D" uid="uid://cg3t707mt1ves" path="res://addons/godot-prototype-texture/PNG/checker_512x512/checker_pink_512x512.png" id="4_gfow3"]
+[ext_resource type="Script" uid="uid://8lppw0ru7lyy" path="res://scripts/laser.gd" id="5_suhtt"]
+[ext_resource type="Script" uid="uid://c0kvyh7wba3tp" path="res://scripts/laser_visual.gd" id="6_suhtt"]
 [ext_resource type="Script" uid="uid://csdd02hauschj" path="res://scripts/pennyloafers_sync.gd" id="6_u3xb6"]
+[ext_resource type="Texture2D" uid="uid://bkjsh7iw3xnar" path="res://textures/GradientGuassian.png" id="7_2s7go"]
+[ext_resource type="Texture2D" uid="uid://tr3pbm7mr2b6" path="res://addons/godot-prototype-texture/PNG/checker_512x512/checker_orange_512x512.png" id="7_5qchv"]
 [ext_resource type="Script" uid="uid://1hf2xb35jvkm" path="res://scripts/player_head_stand.gd" id="7_gfow3"]
+[ext_resource type="Texture2D" uid="uid://btq863lkewclx" path="res://textures/GuassianBlurCircle.png" id="8_n23y8"]
+[ext_resource type="Material" uid="uid://b3yryc3qqcs0t" path="res://PatricleProcessMats/Player/Laser/CastingParticle.tres" id="9_8sopg"]
+[ext_resource type="Material" uid="uid://ci7xl650jrm0r" path="res://PatricleProcessMats/Player/Laser/CollisionParticle.tres" id="10_5ftkv"]
+[ext_resource type="Material" uid="uid://c03xqwc1yl8qi" path="res://PatricleProcessMats/Player/Laser/BeamParticle.tres" id="11_5ftkv"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_lw48u"]
 friction = 0.0
@@ -24,7 +31,7 @@ height = 40.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p3lj3"]
 size = Vector2(18, 11)
 
-[sub_resource type="BoxMesh" id="BoxMesh_p3lj3"]
+[sub_resource type="BoxMesh" id="BoxMesh_suhtt"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_gfow3"]
 
@@ -72,13 +79,60 @@ sprite_frames = SubResource("SpriteFrames_iirti")
 position = Vector2(0, 17.5)
 shape = SubResource("RectangleShape2D_p3lj3")
 
-[node name="Laser" type="Node2D" parent="PlayerRigidbody" unique_id=276431170]
+[node name="Laser" type="Node2D" parent="PlayerRigidbody" unique_id=276431170 node_paths=PackedStringArray("laserVisual")]
+script = ExtResource("5_suhtt")
+laserVisual = NodePath("LaserVisual")
 
-[node name="MeshInstance2D" type="MeshInstance2D" parent="PlayerRigidbody/Laser" unique_id=1833038172]
-position = Vector2(19, 0)
-scale = Vector2(15, 15)
-mesh = SubResource("BoxMesh_p3lj3")
-texture = ExtResource("4_gfow3")
+[node name="LaserVisual" type="RayCast2D" parent="PlayerRigidbody/Laser" unique_id=334579407 node_paths=PackedStringArray("glowLine", "whiteLine", "casting_particles", "collision_particles", "beam_particles", "varIgnoreCollisions")]
+position = Vector2(20, 0)
+target_position = Vector2(1400, 0)
+script = ExtResource("6_suhtt")
+start_distance = 0.0
+glowLine = NodePath("GlowLine")
+whiteLine = NodePath("WhiteLine")
+casting_particles = NodePath("CastingParticles")
+collision_particles = NodePath("CollisionParticles")
+beam_particles = NodePath("BeamParticles")
+varIgnoreCollisions = [NodePath("../.."), NodePath("../../../PlayerHeadStand")]
+
+[node name="GlowLine" type="Line2D" parent="PlayerRigidbody/Laser/LaserVisual" unique_id=105216427]
+modulate = Color(0.0055356026, 0.7432296, 1, 1)
+points = PackedVector2Array(0, 0, 100, 0)
+width = 32.0
+texture = ExtResource("7_2s7go")
+texture_mode = 2
+
+[node name="CastingParticles" type="GPUParticles2D" parent="PlayerRigidbody/Laser/LaserVisual" unique_id=637122958]
+modulate = Color(0, 0.76249933, 1, 1)
+emitting = false
+texture = ExtResource("8_n23y8")
+lifetime = 0.3
+process_material = ExtResource("9_8sopg")
+
+[node name="CollisionParticles" type="GPUParticles2D" parent="PlayerRigidbody/Laser/LaserVisual" unique_id=664255385]
+modulate = Color(0, 0.76249933, 1, 1)
+emitting = false
+texture = ExtResource("8_n23y8")
+lifetime = 0.3
+process_material = ExtResource("10_5ftkv")
+
+[node name="BeamParticles" type="GPUParticles2D" parent="PlayerRigidbody/Laser/LaserVisual" unique_id=254417936]
+emitting = false
+texture = ExtResource("8_n23y8")
+process_material = ExtResource("11_5ftkv")
+
+[node name="WhiteLine" type="Line2D" parent="PlayerRigidbody/Laser/LaserVisual" unique_id=812143979]
+points = PackedVector2Array(0, 0, 100, 0)
+width = 2.0
+texture_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="PlayerRigidbody/Laser" unique_id=1301437979]
+position = Vector2(11, -6.556511e-07)
+scale = Vector2(13.999999, 13.999999)
+mesh = SubResource("BoxMesh_suhtt")
+texture = ExtResource("7_5qchv")
 
 [node name="PhysicsSynchronizer" type="MultiplayerSynchronizer" parent="PlayerRigidbody" unique_id=1161083878]
 replication_config = SubResource("SceneReplicationConfig_gfow3")

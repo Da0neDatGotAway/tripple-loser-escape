@@ -21,6 +21,10 @@ func _process(delta: float) -> void:
 	var mouseDir: Vector2 = get_global_mouse_position() - laser.laser_transform.global_position
 	laser.drag = move_toward(laser.drag, 0, resistanceFalloff * delta)
 	laser.targetRotation = Vector2.RIGHT.angle_to(mouseDir)
+	if Input.is_action_pressed("fire_1"):
+		laser.laser_transform.emmitting = true
+	else:
+		laser.laser_transform.emmitting = false
 
 func _physics_process(delta: float) -> void:
 	var wishDir := 0.0
