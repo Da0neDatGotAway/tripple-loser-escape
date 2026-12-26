@@ -14,6 +14,7 @@
 [ext_resource type="Material" uid="uid://b3yryc3qqcs0t" path="res://PatricleProcessMats/Player/Laser/CastingParticle.tres" id="9_8sopg"]
 [ext_resource type="Material" uid="uid://ci7xl650jrm0r" path="res://PatricleProcessMats/Player/Laser/CollisionParticle.tres" id="10_5ftkv"]
 [ext_resource type="Material" uid="uid://c03xqwc1yl8qi" path="res://PatricleProcessMats/Player/Laser/BeamParticle.tres" id="11_5ftkv"]
+[ext_resource type="Script" uid="uid://bcysssa7ynut4" path="res://scripts/laser_sync.gd" id="13_cy714"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_lw48u"]
 friction = 0.0
@@ -32,6 +33,8 @@ height = 40.0
 size = Vector2(18, 11)
 
 [sub_resource type="BoxMesh" id="BoxMesh_suhtt"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_5ftkv"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_gfow3"]
 
@@ -134,6 +137,10 @@ position = Vector2(11, -6.556511e-07)
 scale = Vector2(13.999999, 13.999999)
 mesh = SubResource("BoxMesh_suhtt")
 texture = ExtResource("7_5qchv")
+
+[node name="LaserSynchronizer" type="MultiplayerSynchronizer" parent="PlayerRigidbody/Laser" unique_id=869485671]
+replication_config = SubResource("SceneReplicationConfig_5ftkv")
+script = ExtResource("13_cy714")
 
 [node name="PhysicsSynchronizer" type="MultiplayerSynchronizer" parent="PlayerRigidbody" unique_id=1161083878]
 replication_config = SubResource("SceneReplicationConfig_gfow3")
