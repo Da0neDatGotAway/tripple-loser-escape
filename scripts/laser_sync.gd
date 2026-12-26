@@ -43,7 +43,6 @@ func _on_synchronized():
 
 func _exit_tree():
 	ring_buffer.free()
-	replication_config.free()
 	
 func get_state():
 	sync_rot = sync_laser.rotation

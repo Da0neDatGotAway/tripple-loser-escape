@@ -41,7 +41,6 @@ func _ready():
 
 func _exit_tree():
 	ring_buffer.free()
-	replication_config.free()
 
 #copy state to array
 func get_state(state : PhysicsDirectBodyState2D ):

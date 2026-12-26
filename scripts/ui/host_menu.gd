@@ -5,6 +5,7 @@ extends Node
 @export_category("MenuButtons")
 @export var mainMenu: CanvasItem
 @export var joinPanel: CanvasItem
+@export var creditsPanel: CanvasItem
 @export var sessionEntry: TextEdit
 @export var lobbyMenuResource: PackedScene
 
@@ -19,6 +20,7 @@ func openHostGame():
 	
 	mainMenu.hide()
 	joinPanel.hide()
+	creditsPanel.hide()
 	
 	sessionMenu = lobbyMenuResource.instantiate()
 	sessionMenu.tubeClient = tubeClient
@@ -34,6 +36,7 @@ func openJoinGame():
 	
 	mainMenu.hide()
 	joinPanel.hide()
+	creditsPanel.hide()
 	
 	sessionMenu = lobbyMenuResource.instantiate()
 	sessionMenu.tubeClient = tubeClient
