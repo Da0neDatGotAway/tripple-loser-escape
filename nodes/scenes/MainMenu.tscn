@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://vnqm150ra2tj" path="res://scripts/ui/host_menu.gd" id="1_4c5hv"]
 [ext_resource type="PackedScene" uid="uid://cnxsama336vjd" path="res://nodes/ui/lobby_menu.tscn" id="2_v22fw"]
+[ext_resource type="Script" uid="uid://bqx2ln04bsxtc" path="res://scripts/credits.gd" id="3_4c5hv"]
 
 [node name="MainMenu" type="Node2D" unique_id=1238467446]
 
@@ -124,6 +125,7 @@ offset_bottom = 38.5
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.18039216, 0.18039216, 0.18039216, 0.7921569)
+script = ExtResource("3_4c5hv")
 
 [node name="ColorRect" type="PanelContainer" parent="Container/Control/Credits" unique_id=168141889]
 custom_minimum_size = Vector2(500, 0)
@@ -205,3 +207,5 @@ fit_content = true
 [connection signal="pressed" from="Container/Control/Buttons/Credits Button" to="Container/Control/Credits" method="show"]
 [connection signal="pressed" from="Container/Control/JoinPanel/Panel/VBoxContainer/JoinButton" to="Container" method="openJoinGame"]
 [connection signal="pressed" from="Container/Control/Credits/ColorRect/VBoxContainer/PanelContainer/Button" to="Container/Control/Credits" method="hide"]
+[connection signal="meta_clicked" from="Container/Control/Credits/ColorRect/VBoxContainer/Pennyloafers/Label" to="Container/Control/Credits" method="_richtextlabel_on_meta_clicked"]
+[connection signal="meta_clicked" from="Container/Control/Credits/ColorRect/VBoxContainer/GDQuest/Label" to="Container/Control/Credits" method="_richtextlabel_on_meta_clicked"]
