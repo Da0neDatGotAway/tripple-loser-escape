@@ -47,7 +47,7 @@ func _physics_process(delta: float) -> void:
 		playerBody.linear_velocity = playerBody.linear_velocity + (direction * (groundMoveSpeed if grounded else airMoveSpeed) * delta)
 
 	if Input.is_action_pressed("fire_1"):
-		playerBody.apply_force(laser.laser_transform.global_transform.x * -(groundForce if grounded else airForce) * delta)
+		playerBody.apply_force(laser.laser_transform.global_transform.x * -(groundForce if grounded else airForce))
 		laser.drag = resistance
 
 func isOnGround() -> bool:

@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://ctm2u3lcfe4b7" path="res://scripts/laser_controller.gd" id="2_jxv02"]
 [ext_resource type="Script" uid="uid://bmqsjp8ah44o1" path="res://scripts/player.gd" id="3_u3xb6"]
 [ext_resource type="Script" uid="uid://8lppw0ru7lyy" path="res://scripts/laser.gd" id="5_suhtt"]
+[ext_resource type="Script" uid="uid://b0a6ms2hvxpjn" path="res://scripts/laser_physics.gd" id="6_e61lq"]
 [ext_resource type="Script" uid="uid://c0kvyh7wba3tp" path="res://scripts/laser_visual.gd" id="6_suhtt"]
 [ext_resource type="Script" uid="uid://csdd02hauschj" path="res://scripts/pennyloafers_sync.gd" id="6_u3xb6"]
 [ext_resource type="Texture2D" uid="uid://bkjsh7iw3xnar" path="res://textures/GradientGuassian.png" id="7_2s7go"]
@@ -48,7 +49,8 @@ playerRigidbody = NodePath("PlayerRigidbody")
 [node name="LocalPlayerController" type="Node2D" parent="." unique_id=1338643762]
 process_mode = 4
 script = ExtResource("1_0fp0d")
-airForce = 50000
+groundForce = 583
+airForce = 583
 resistance = 1000.0
 resistanceFalloff = 1400.0
 
@@ -83,9 +85,17 @@ sprite_frames = SubResource("SpriteFrames_iirti")
 position = Vector2(0, 17.5)
 shape = SubResource("RectangleShape2D_p3lj3")
 
-[node name="Laser" type="Node2D" parent="PlayerRigidbody" unique_id=276431170 node_paths=PackedStringArray("laserVisual")]
+[node name="Laser" type="Node2D" parent="PlayerRigidbody" unique_id=276431170 node_paths=PackedStringArray("laserVisual", "laserPhysics")]
 script = ExtResource("5_suhtt")
 laserVisual = NodePath("LaserVisual")
+laserPhysics = NodePath("Physics")
+pushForce = 700.0
+
+[node name="Physics" type="RayCast2D" parent="PlayerRigidbody/Laser" unique_id=1788428223 node_paths=PackedStringArray("varIgnoreCollisions")]
+position = Vector2(20, 0)
+target_position = Vector2(1400, 0)
+script = ExtResource("6_e61lq")
+varIgnoreCollisions = [NodePath("../.."), NodePath("../../../PlayerHeadStand")]
 
 [node name="LaserVisual" type="RayCast2D" parent="PlayerRigidbody/Laser" unique_id=334579407 node_paths=PackedStringArray("glowLine", "whiteLine", "casting_particles", "collision_particles", "beam_particles", "varIgnoreCollisions")]
 position = Vector2(20, 0)

@@ -32,7 +32,7 @@ spawn_path = NodePath("../Players")
 script = ExtResource("4_f5q27")
 playerScene = ExtResource("5_xr1dn")
 players = NodePath("../Players")
-laserColors = Array[Color]([Color(1.7770933, 0.14947394, 0, 1), Color(0, 0.823, 2.195, 1), Color(0.09730852, 2.0439997, 0, 1)])
+laserColors = Array[Color]([Color(1.7770933, 0.15628405, 0, 1), Color(0, 0.823, 2.195, 1), Color(0.09730852, 2.0439997, 0, 1)])
 
 [node name="MainMenu" parent="." unique_id=1238467446 instance=ExtResource("1_lnigq")]
 
