@@ -149,10 +149,14 @@ mesh = SubResource("BoxMesh_suhtt")
 texture = ExtResource("7_5qchv")
 
 [node name="LaserSynchronizer" type="MultiplayerSynchronizer" parent="PlayerRigidbody/Laser" unique_id=869485671]
+replication_interval = 0.016
+delta_interval = 0.016
 replication_config = SubResource("SceneReplicationConfig_5ftkv")
 script = ExtResource("13_cy714")
 
 [node name="PhysicsSynchronizer" type="MultiplayerSynchronizer" parent="PlayerRigidbody" unique_id=1161083878]
+replication_interval = 0.016
+delta_interval = 0.016
 replication_config = SubResource("SceneReplicationConfig_gfow3")
 script = ExtResource("6_u3xb6")
 
