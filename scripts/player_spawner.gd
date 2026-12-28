@@ -4,6 +4,7 @@ extends MultiplayerSpawner
 @export var players: Node
 @export_category("More Stuff")
 @export var laserColors: Array[Color]
+@export_category("scripts edit")
 
 var playerNodeDic: Dictionary[int, Node] = {}
 var playersColorDic: Dictionary[int, int] = {}

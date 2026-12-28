@@ -1,6 +1,7 @@
 extends Node
 
 enum NetworkState { DISABLED, HOST, JOIN }
+enum GameState { NONE, WAITING, STARTED }
 
 @export var tubeClient: TubeClient
 @export var levelHolder: Node2D
@@ -8,10 +9,12 @@ enum NetworkState { DISABLED, HOST, JOIN }
 @export var levels: Array[PackedScene]
 
 var networkState: NetworkState = NetworkState.DISABLED
+var gameState: GameState = GameState.NONE
 var activeLevels: Array[int] = []
 
 var colors := [0,1,2]
 
+#Connection logic
 func startHost():
 	hostGameConfiguration()
 	syncLevels([0])
@@ -36,11 +39,28 @@ func peerConnected(_peerID: int):
 	if networkState == NetworkState.HOST:
 		syncLevels.rpc(self.activeLevels)
 		
-#func peerDisconnected(_peerID: int):
-#	if networkState == NetworkState.HOST:
-#		connectedPlayerCount -= 1
+func peerDisconnected(_peerID: int):
+	if networkState == NetworkState.HOST && gameState == GameState.WAITING:
+		resetGame()
 
-@rpc("authority", "reliable")
+#Game logic
+func resetGame():
+	if networkState == NetworkState.HOST:
+		#This isn't the right way of handnling this but IDC
+		syncLevels.rpc([])
+		syncLevels.rpc([0])
+		
+func updateGameState(newGameState: int):
+	if networkState == NetworkState.HOST:
+		gameState = newGameState as GameState
+		syncGameState.rpc(gameState)
+
+#RPCS
+@rpc("authority", "reliable", "call_local")
+func syncGameState(sentGameState: int):
+	self.gameState = sentGameState as GameState
+
+@rpc("authority", "reliable", "call_local")
 func syncLevels(hostsLevels: Array[int]):
 	var removedLevels: Array[int] = activeLevels.duplicate()
 	print("Recieved levels update: ", hostsLevels)
@@ -66,7 +86,10 @@ func syncLevels(hostsLevels: Array[int]):
 
 func hostGameConfiguration():
 	networkState = NetworkState.HOST
+	gameState = GameState.WAITING
 func joinGameConfiguration():
 	networkState = NetworkState.JOIN
+	gameState = GameState.WAITING
 func stopGameConfiguration():
 	networkState = NetworkState.DISABLED
+	gameState = GameState.NONE

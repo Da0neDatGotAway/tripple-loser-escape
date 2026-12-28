@@ -1,10 +1,49 @@
 [gd_scene format=3 uid="uid://0mijsnixry5s"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_fjgtl"]
+[ext_resource type="Script" uid="uid://djuug6x7pvux6" path="res://scripts/triggers/teleport_trigger.gd" id="1_keb76"]
+[ext_resource type="Texture2D" uid="uid://bnhwb3rnceswx" path="res://addons/godot-prototype-texture/PNG/checker_512x512/checker_white_512x512.png" id="1_p0cei"]
+[ext_resource type="PackedScene" uid="uid://bmjvhl316cws4" path="res://nodes/components/door.tscn" id="2_t0ume"]
+[ext_resource type="PackedScene" uid="uid://cffbqsmkteb03" path="res://nodes/components/laser_reciever.tscn" id="4_0he46"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p0cei"]
+size = Vector2(127744, 79616)
 
 [node name="Level0" type="Node2D" unique_id=656082085]
 
-[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=2119613333]
-position = Vector2(7.6293945e-06, 115)
-scale = Vector2(266, 17.5)
-mesh = SubResource("BoxMesh_fjgtl")
+[node name="Geometry" type="Node2D" parent="." unique_id=109491753]
+
+[node name="Collider" type="StaticBody2D" parent="Geometry" unique_id=1446378017]
+
+[node name="CollisionShape2D" type="Polygon2D" parent="Geometry/Collider" unique_id=1674920574]
+texture_repeat = 2
+texture = ExtResource("1_p0cei")
+texture_scale = Vector2(4, 4)
+polygon = PackedVector2Array(-544, -289, -544, 224, 512, 224, 512, -288, 128, -288, 128, -352, 576, -352, 576, 288, -608, 288, -608, -352, -128, -352, -128, -288)
+
+[node name="MeshInstance2D" type="CollisionPolygon2D" parent="Geometry/Collider" unique_id=1507694029]
+polygon = PackedVector2Array(-544, -289, -544, 224, 512, 224, 512, -288, 128, -288, 128, -352, 576, -352, 576, 288, -608, 288, -608, -352, -128, -352, -128, -288)
+
+[node name="Door" parent="." unique_id=881792178 instance=ExtResource("2_t0ume")]
+position = Vector2(0, -320)
+
+[node name="WorldTelpeportTrigger" type="Area2D" parent="." unique_id=1637687653 node_paths=PackedStringArray("outputLocation")]
+position = Vector2(0, 2159)
+script = ExtResource("1_keb76")
+outputLocation = NodePath("OutputLocation")
+triggerOnce = true
+localPlayerOnly = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldTelpeportTrigger" unique_id=2033955657]
+position = Vector2(528, -4799)
+shape = SubResource("RectangleShape2D_p0cei")
+debug_color = Color(0, 0.5950001, 0.7, 0)
+
+[node name="OutputLocation" type="Node2D" parent="WorldTelpeportTrigger" unique_id=2028021762]
+position = Vector2(0, -2268)
+
+[node name="LaserReciever" parent="." unique_id=1854019346 instance=ExtResource("4_0he46")]
+position = Vector2(151, -280)
+rotation = -3.1415927
+
+[connection signal="activate" from="LaserReciever" to="Door" method="open"]
+[connection signal="deactivate" from="LaserReciever" to="Door" method="close"]

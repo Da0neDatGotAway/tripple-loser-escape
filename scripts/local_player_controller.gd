@@ -10,6 +10,7 @@ extends Node2D
 @export_group("Laser")
 @export var groundForce := 35000
 @export var airForce := 100000
+@export var maxEnabledTurnSpeed := 300.0
 @export var resistance := 700.0
 @export var resistanceFalloff := 1000.0
 
@@ -49,6 +50,9 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("fire_1"):
 		playerBody.apply_force(laser.laser_transform.global_transform.x * -(groundForce if grounded else airForce))
 		laser.drag = resistance
+		laser.maxTurnSpeed = maxEnabledTurnSpeed
+	else:
+		laser.maxTurnSpeed = -1
 
 func isOnGround() -> bool:
 	if playerBody.linear_velocity.dot(playerBody.global_transform.y.normalized()) >= -200:

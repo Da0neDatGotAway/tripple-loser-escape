@@ -1,11 +1,14 @@
 extends Node2D
 
-@export var contribution_p := 500
-@export var contribution_d := 60
-@export var drag := 0.0
-@export var targetRotation :=  0.0
 
 @export var laser_transform: Node2D
+@export_category("Settings")
+@export var contribution_p := 500
+@export var contribution_d := 60
+@export var maxTurnSpeed := -1.0
+@export var drag := 0.0
+@export_category("Targets")
+@export var targetRotation :=  0.0
 
 var rotationalVelocity = 0.0
 
@@ -17,6 +20,11 @@ func _process(delta: float) -> void:
 	var D := ((error - lastError)/delta) * contribution_d
 	
 	rotationalVelocity += ((error * contribution_p) + D) * delta
+	if maxTurnSpeed >= 0:
+		if rotationalVelocity < 0:
+			rotationalVelocity = max(rotationalVelocity, -maxTurnSpeed * delta)
+		else:
+			rotationalVelocity = min(rotationalVelocity, maxTurnSpeed * delta)
 	
 	lastError = error
 	

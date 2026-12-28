@@ -54,6 +54,9 @@ shape = SubResource("RectangleShape2D_5ktgi")
 position = Vector2(0, 2159)
 script = ExtResource("3_e4poy")
 outputLocation = NodePath("OutputLocation")
+triggerOnce = null
+playersDontTrigger = null
+localPlayerOnly = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WorldTelpeportTrigger" unique_id=146337320]
 shape = SubResource("RectangleShape2D_lw48u")

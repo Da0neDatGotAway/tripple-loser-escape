@@ -1,0 +1,164 @@
+[gd_scene format=3 uid="uid://bmjvhl316cws4"]
+
+[ext_resource type="Script" uid="uid://b811bxo1aejm4" path="res://scripts/game-components/door.gd" id="1_u38hf"]
+[ext_resource type="Texture2D" uid="uid://dhth4s3gtul06" path="res://addons/godot-prototype-texture/PNG/grid_512x512/grid_cyan_512x512.png" id="2_3cd7v"]
+[ext_resource type="Texture2D" uid="uid://dm01mawjnqmft" path="res://addons/godot-prototype-texture/PNG/grid_512x512/grid_lime_512x512.png" id="3_xgrmp"]
+
+[sub_resource type="Animation" id="Animation_3cd7v"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatableBody2D:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-64, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatableBody2D2:position:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(64, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_xgrmp"]
+resource_name = "close"
+length = 0.33999999999999997
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatableBody2D2:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(64, -0.25, 0, 0.25, 0, 176, -0.09999998, -1, 0, 0),
+"times": PackedFloat32Array(0, 0.3333333)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatableBody2D:position:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(-63, -0.25, 0, 0.25, 0, -176, -0.09999998, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.3333333)
+}
+
+[sub_resource type="Animation" id="Animation_u38hf"]
+resource_name = "open"
+length = 0.4
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatableBody2D2:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(64, -0.25, 0, 0.25, 0, 176, -0.09999998, -1, 0, 0),
+"times": PackedFloat32Array(0, 0.39999998)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatableBody2D:position:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(-63, -0.25, 0, 0.25, 0, -176, -0.09999998, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.39999998)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3cd7v"]
+_data = {
+&"RESET": SubResource("Animation_3cd7v"),
+&"close": SubResource("Animation_xgrmp"),
+&"open": SubResource("Animation_u38hf")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t0ume"]
+size = Vector2(128, 32)
+
+[node name="Door" type="Node2D" unique_id=881792178 node_paths=PackedStringArray("animationPlayer")]
+script = ExtResource("1_u38hf")
+animationPlayer = NodePath("AnimationPlayer")
+openAnim = "open"
+closeAnim = "close"
+closeSpeed = -1.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1333563243]
+libraries/ = SubResource("AnimationLibrary_3cd7v")
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="." unique_id=657005122]
+position = Vector2(-64, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D" unique_id=2129292329]
+shape = SubResource("RectangleShape2D_t0ume")
+
+[node name="MeshInstance2D" type="Polygon2D" parent="AnimatableBody2D" unique_id=188423560]
+texture_repeat = 2
+texture = ExtResource("2_3cd7v")
+texture_scale = Vector2(16, 16)
+polygon = PackedVector2Array(-64, -16, -64, 16, 64, 16, 64, -16)
+
+[node name="Label" type="Label" parent="AnimatableBody2D" unique_id=1082478453]
+offset_left = -64.0
+offset_top = -16.0
+offset_right = 64.0
+text = "Door"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+
+[node name="Label2" type="Label" parent="AnimatableBody2D" unique_id=606069227]
+offset_left = -64.0
+offset_right = 64.0
+offset_bottom = 16.0
+text = "Door"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+metadata/_edit_use_anchors_ = true
+
+[node name="AnimatableBody2D2" type="AnimatableBody2D" parent="." unique_id=630938817]
+position = Vector2(64, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D2" unique_id=1417586288]
+shape = SubResource("RectangleShape2D_t0ume")
+
+[node name="MeshInstance2D" type="Polygon2D" parent="AnimatableBody2D2" unique_id=50023972]
+texture_repeat = 2
+texture = ExtResource("3_xgrmp")
+texture_scale = Vector2(16, 16)
+polygon = PackedVector2Array(-64, -16, -64, 16, 64, 16, 64, -16)
+
+[node name="Label" type="Label" parent="AnimatableBody2D2" unique_id=1395659543]
+offset_left = -64.0
+offset_top = -16.0
+offset_right = 64.0
+text = "Door"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+
+[node name="Label2" type="Label" parent="AnimatableBody2D2" unique_id=121424101]
+offset_left = -64.0
+offset_right = 64.0
+offset_bottom = 16.0
+text = "Door"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+metadata/_edit_use_anchors_ = true

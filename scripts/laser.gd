@@ -11,8 +11,10 @@ extends Node2D
 func _process(_delta: float) -> void:
 	if emmitting:
 		laserVisual.is_casting = true
+		laserPhysics.emmitting = true
 	else:
 		laserVisual.is_casting = false
+		laserPhysics.emmitting = false
 
 # If I have time, make this instead use an offest for all object of where the player was the frame they fired on their client 
 # (or maybe since we don't care about security at all just make a packet for what was hit) 

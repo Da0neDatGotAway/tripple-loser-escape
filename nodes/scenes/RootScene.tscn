@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bpldpr5khvp00" path="res://scripts/game_manager.gd" id="1_18h0h"]
 [ext_resource type="PackedScene" uid="uid://b0pnfvdbg70ks" path="res://nodes/scenes/MainMenu.tscn" id="1_lnigq"]
-[ext_resource type="PackedScene" uid="uid://wxw6s113t77j" path="res://nodes/scenes/levels/DevTest.tscn" id="2_nhtcc"]
+[ext_resource type="PackedScene" uid="uid://0mijsnixry5s" path="res://nodes/scenes/levels/Level0.tscn" id="2_nhtcc"]
 [ext_resource type="Script" uid="uid://cy006uvidc4y" path="res://addons/tube/tube_client.gd" id="3_18h0h"]
 [ext_resource type="Script" uid="uid://df2wre8heq0e3" path="res://scripts/player_spawner.gd" id="4_f5q27"]
 [ext_resource type="Resource" uid="uid://be1nxo00dwx17" path="res://TubeContext.tres" id="4_nhtcc"]
@@ -42,6 +42,7 @@ tubeClient = NodePath("../../TubeClient")
 [connection signal="error_raised" from="TubeClient" to="." method="connectionError"]
 [connection signal="peer_connected" from="TubeClient" to="." method="peerConnected"]
 [connection signal="peer_connected" from="TubeClient" to="MainMenu/Container" method="peerConnected"]
+[connection signal="peer_disconnected" from="TubeClient" to="." method="peerDisconnected"]
 [connection signal="peer_disconnected" from="TubeClient" to="MainMenu/Container" method="peerDisconnected"]
 [connection signal="session_created" from="TubeClient" to="." method="startHost"]
 [connection signal="session_created" from="TubeClient" to="PlayerSpawner" method="startServer"]
