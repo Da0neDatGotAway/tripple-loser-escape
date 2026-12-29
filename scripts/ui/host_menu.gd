@@ -7,6 +7,7 @@ extends Node
 @export var joinPanel: CanvasItem
 @export var creditsPanel: CanvasItem
 @export var sessionEntry: TextEdit
+@export var settings: CanvasItem
 @export var lobbyMenuResource: PackedScene
 
 var connectedPlayerCount := 1
@@ -21,6 +22,7 @@ func openHostGame():
 	mainMenu.hide()
 	joinPanel.hide()
 	creditsPanel.hide()
+	settings.hide()
 	
 	sessionMenu = lobbyMenuResource.instantiate()
 	sessionMenu.tubeClient = tubeClient
@@ -30,6 +32,8 @@ func openHostGame():
 
 func openJoinMenu():
 	joinPanel.show()
+	settings.hide()
+	creditsPanel.hide()
 	sessionEntry.text = ""
 
 func openJoinGame():
@@ -37,6 +41,7 @@ func openJoinGame():
 	mainMenu.hide()
 	joinPanel.hide()
 	creditsPanel.hide()
+	settings.hide()
 	
 	sessionMenu = lobbyMenuResource.instantiate()
 	sessionMenu.tubeClient = tubeClient
@@ -61,6 +66,8 @@ func sessionClosed():
 	connectedPlayerCount = 1
 	tubeClient.refuse_new_connections = false
 	joinPanel.hide()
+	settings.hide()
+	creditsPanel.hide()
 	if(sessionMenu != null):
 		remove_child(sessionMenu)
 		sessionMenu.queue_free()

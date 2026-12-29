@@ -2,11 +2,12 @@
 
 [ext_resource type="Script" uid="uid://vnqm150ra2tj" path="res://scripts/ui/host_menu.gd" id="1_4c5hv"]
 [ext_resource type="PackedScene" uid="uid://cnxsama336vjd" path="res://nodes/ui/lobby_menu.tscn" id="2_v22fw"]
-[ext_resource type="Script" uid="uid://bqx2ln04bsxtc" path="res://scripts/credits.gd" id="3_4c5hv"]
+[ext_resource type="Script" uid="uid://bqx2ln04bsxtc" path="res://scripts/ui/credits.gd" id="3_4c5hv"]
+[ext_resource type="Script" uid="uid://bl2aoqtamokwp" path="res://scripts/ui/settings.gd" id="4_v22fw"]
 
 [node name="MainMenu" type="Node2D" unique_id=1238467446]
 
-[node name="Container" type="Control" parent="." unique_id=381207599 node_paths=PackedStringArray("mainMenu", "joinPanel", "creditsPanel", "sessionEntry")]
+[node name="Container" type="Control" parent="." unique_id=381207599 node_paths=PackedStringArray("mainMenu", "joinPanel", "creditsPanel", "sessionEntry", "settings")]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -24,6 +25,7 @@ mainMenu = NodePath("Control")
 joinPanel = NodePath("Control/JoinPanel")
 creditsPanel = NodePath("Control/Credits")
 sessionEntry = NodePath("Control/JoinPanel/Panel/VBoxContainer/SessionEntry")
+settings = NodePath("Settings")
 lobbyMenuResource = ExtResource("2_v22fw")
 
 [node name="Control" type="Control" parent="Container" unique_id=757912770]
@@ -53,6 +55,10 @@ text = "Host Game"
 [node name="JoinGameButton" type="Button" parent="Container/Control/Buttons" unique_id=547849227]
 layout_mode = 2
 text = "Join Game"
+
+[node name="Settings Button" type="Button" parent="Container/Control/Buttons" unique_id=231894631]
+layout_mode = 2
+text = "Settings"
 
 [node name="Credits Button" type="Button" parent="Container/Control/Buttons" unique_id=2116820178]
 layout_mode = 2
@@ -202,10 +208,86 @@ bbcode_enabled = true
 text = "Laser Visuals - [url=\"https://www.gdquest.com/library/laser_2d/\"]GDQuest[/url]"
 fit_content = true
 
+[node name="Settings" type="ColorRect" parent="Container" unique_id=968293396]
+custom_minimum_size = Vector2(9999, 9999)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -159.5
+offset_top = -38.5
+offset_right = 159.5
+offset_bottom = 38.5
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.18039216, 0.18039216, 0.18039216, 0.7921569)
+script = ExtResource("4_v22fw")
+
+[node name="ColorRect" type="PanelContainer" parent="Container/Settings" unique_id=366954341]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -27.5
+offset_top = -176.5
+offset_right = 27.5
+offset_bottom = 176.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Container/Settings/ColorRect" unique_id=1177939511]
+layout_mode = 2
+
+[node name="PanelContainer" type="ColorRect" parent="Container/Settings/ColorRect/VBoxContainer" unique_id=591758360]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+color = Color(0.15104169, 0.15104169, 0.15104169, 1)
+
+[node name="Label" type="Label" parent="Container/Settings/ColorRect/VBoxContainer/PanelContainer" unique_id=605936274]
+layout_mode = 0
+offset_top = 4.0
+offset_right = 500.0
+offset_bottom = 27.0
+text = "Settings"
+
+[node name="Button" type="Button" parent="Container/Settings/ColorRect/VBoxContainer/PanelContainer" unique_id=1960450600]
+custom_maximum_size = Vector2(65, -1)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -65.0
+offset_top = -15.5
+offset_bottom = 15.5
+grow_horizontal = 0
+grow_vertical = 2
+offset_transform_position = Vector2(435, 0)
+theme_override_colors/font_color = Color(0.94, 0.40420002, 0.43099007, 1)
+text = "Close"
+
+[node name="ToggleLaserSetting" type="PanelContainer" parent="Container/Settings/ColorRect/VBoxContainer" unique_id=1820871672]
+self_modulate = Color(0.09705341, 0.6696919, 1, 1)
+layout_mode = 2
+tooltip_text = "If enabled then the laser is toggled when the fire laser button is pressed instead of held"
+
+[node name="CheckButton" type="CheckButton" parent="Container/Settings/ColorRect/VBoxContainer/ToggleLaserSetting" unique_id=1310246881]
+layout_mode = 2
+text = "Enable Toggle Laser"
+
 [connection signal="pressed" from="Container/Control/Buttons/HostGameButton" to="Container" method="openHostGame"]
 [connection signal="pressed" from="Container/Control/Buttons/JoinGameButton" to="Container" method="openJoinMenu"]
+[connection signal="pressed" from="Container/Control/Buttons/Settings Button" to="Container/Settings" method="show"]
 [connection signal="pressed" from="Container/Control/Buttons/Credits Button" to="Container/Control/Credits" method="show"]
 [connection signal="pressed" from="Container/Control/JoinPanel/Panel/VBoxContainer/JoinButton" to="Container" method="openJoinGame"]
 [connection signal="pressed" from="Container/Control/Credits/ColorRect/VBoxContainer/PanelContainer/Button" to="Container/Control/Credits" method="hide"]
 [connection signal="meta_clicked" from="Container/Control/Credits/ColorRect/VBoxContainer/Pennyloafers/Label" to="Container/Control/Credits" method="_richtextlabel_on_meta_clicked"]
 [connection signal="meta_clicked" from="Container/Control/Credits/ColorRect/VBoxContainer/GDQuest/Label" to="Container/Control/Credits" method="_richtextlabel_on_meta_clicked"]
+[connection signal="pressed" from="Container/Settings/ColorRect/VBoxContainer/PanelContainer/Button" to="Container/Settings" method="hide"]
+[connection signal="toggled" from="Container/Settings/ColorRect/VBoxContainer/ToggleLaserSetting/CheckButton" to="Container/Settings" method="updateToggleLaser"]

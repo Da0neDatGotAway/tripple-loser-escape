@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b7dhfbcot86v3"]
+
+[ext_resource type="Script" uid="uid://bat84tmuuioud" path="res://scripts/game-components/counter_component.gd" id="1_xusg2"]
+
+[node name="CounterComponent" type="Node2D" unique_id=965830134]
+script = ExtResource("1_xusg2")

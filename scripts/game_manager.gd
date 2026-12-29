@@ -14,6 +14,9 @@ var activeLevels: Array[int] = []
 
 var colors := [0,1,2]
 
+#Settings
+var settings := Settings.new()
+
 #Connection logic
 func startHost():
 	hostGameConfiguration()

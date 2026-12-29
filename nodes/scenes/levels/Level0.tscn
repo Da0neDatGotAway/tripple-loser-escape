@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bnhwb3rnceswx" path="res://addons/godot-prototype-texture/PNG/checker_512x512/checker_white_512x512.png" id="1_p0cei"]
 [ext_resource type="PackedScene" uid="uid://bmjvhl316cws4" path="res://nodes/components/door.tscn" id="2_t0ume"]
 [ext_resource type="PackedScene" uid="uid://cffbqsmkteb03" path="res://nodes/components/laser_reciever.tscn" id="4_0he46"]
+[ext_resource type="PackedScene" uid="uid://b7dhfbcot86v3" path="res://nodes/components/counter_component.tscn" id="5_iil46"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p0cei"]
 size = Vector2(127744, 79616)
@@ -45,5 +46,22 @@ position = Vector2(0, -2268)
 position = Vector2(151, -280)
 rotation = -3.1415927
 
-[connection signal="activate" from="LaserReciever" to="Door" method="open"]
-[connection signal="deactivate" from="LaserReciever" to="Door" method="close"]
+[node name="LaserReciever2" parent="." unique_id=1044175538 instance=ExtResource("4_0he46")]
+position = Vector2(-162, -280)
+rotation = -3.1415927
+
+[node name="LaserReciever3" parent="." unique_id=1622657624 instance=ExtResource("4_0he46")]
+position = Vector2(-205, -280)
+rotation = -3.1415927
+
+[node name="CounterComponent" parent="." unique_id=965830134 instance=ExtResource("5_iil46")]
+targetCount = 3
+
+[connection signal="activate" from="LaserReciever" to="CounterComponent" method="add_count"]
+[connection signal="deactivate" from="LaserReciever" to="CounterComponent" method="remove_count"]
+[connection signal="activate" from="LaserReciever2" to="CounterComponent" method="add_count"]
+[connection signal="deactivate" from="LaserReciever2" to="CounterComponent" method="remove_count"]
+[connection signal="activate" from="LaserReciever3" to="CounterComponent" method="add_count"]
+[connection signal="deactivate" from="LaserReciever3" to="CounterComponent" method="remove_count"]
+[connection signal="target_count_gained" from="CounterComponent" to="Door" method="open"]
+[connection signal="target_count_lost" from="CounterComponent" to="Door" method="close"]

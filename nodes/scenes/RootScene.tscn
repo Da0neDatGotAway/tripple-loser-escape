@@ -8,8 +8,9 @@
 [ext_resource type="Resource" uid="uid://be1nxo00dwx17" path="res://TubeContext.tres" id="4_nhtcc"]
 [ext_resource type="PackedScene" uid="uid://cj8bd6xpxl8ge" path="res://nodes/game/Player.tscn" id="5_xr1dn"]
 
-[node name="GameManager" type="Node" unique_id=902822186 node_paths=PackedStringArray("levelHolder", "playerHolder")]
+[node name="GameManager" type="Node" unique_id=902822186 node_paths=PackedStringArray("tubeClient", "levelHolder", "playerHolder")]
 script = ExtResource("1_18h0h")
+tubeClient = NodePath("TubeClient")
 levelHolder = NodePath("LevelHolder")
 playerHolder = NodePath("Players")
 levels = Array[PackedScene]([ExtResource("2_nhtcc")])
@@ -38,6 +39,9 @@ laserColors = Array[Color]([Color(1.7770933, 0.15628405, 0, 1), Color(0, 0.823, 
 
 [node name="Container" parent="MainMenu" index="0" unique_id=381207599 node_paths=PackedStringArray("tubeClient")]
 tubeClient = NodePath("../../TubeClient")
+
+[node name="Settings" parent="MainMenu/Container" index="1" unique_id=968293396]
+visible = false
 
 [connection signal="error_raised" from="TubeClient" to="." method="connectionError"]
 [connection signal="peer_connected" from="TubeClient" to="." method="peerConnected"]
