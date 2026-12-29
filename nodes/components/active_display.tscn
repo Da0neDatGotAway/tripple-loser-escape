@@ -1,0 +1,202 @@
+[gd_scene format=3 uid="uid://8crowhfwwsmk"]
+
+[ext_resource type="Script" uid="uid://brg4p31mi7yep" path="res://scripts/game-components/active_display.gd" id="1_e3b7n"]
+[ext_resource type="Texture2D" uid="uid://ds5doq6ffdolr" path="res://textures/Checkmark.svg" id="2_l6mlh"]
+[ext_resource type="Texture2D" uid="uid://dehoq8qqu2h0q" path="res://textures/X.svg" id="3_sv5v5"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4de1k"]
+animation = &"active"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_etkco"]
+animation = &"deactive"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qorax"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_y4kif"]
+advance_mode = 2
+advance_expression = "enabled == true"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vvahq"]
+advance_mode = 2
+advance_expression = "enabled != true"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_4de1k"]
+states/Start/position = Vector2(196.79999, 99.806725)
+states/active/node = SubResource("AnimationNodeAnimation_4de1k")
+states/active/position = Vector2(344.4, 20.4)
+states/deactive/node = SubResource("AnimationNodeAnimation_etkco")
+states/deactive/position = Vector2(343.44, 100.079994)
+transitions = ["Start", "deactive", SubResource("AnimationNodeStateMachineTransition_qorax"), "deactive", "active", SubResource("AnimationNodeStateMachineTransition_y4kif"), "active", "deactive", SubResource("AnimationNodeStateMachineTransition_vvahq")]
+
+[sub_resource type="Animation" id="Animation_etkco"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Checkmark:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Background:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.8762563, 0.50502527, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("X:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_4de1k"]
+resource_name = "active"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Checkmark:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Background:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.8762563, 0.50502527, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("X:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_qorax"]
+resource_name = "deactive"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Checkmark:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Background:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.6431373, 0.9882353, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("X:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_etkco"]
+_data = {
+&"RESET": SubResource("Animation_etkco"),
+&"active": SubResource("Animation_4de1k"),
+&"deactive": SubResource("Animation_qorax")
+}
+
+[node name="ActiveDisplay" type="Node2D" unique_id=982957184]
+scale = Vector2(0.8, 0.8)
+script = ExtResource("1_e3b7n")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=416650601]
+tree_root = SubResource("AnimationNodeStateMachine_4de1k")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1271926914]
+libraries/ = SubResource("AnimationLibrary_etkco")
+
+[node name="Background" type="Polygon2D" parent="." unique_id=1576660569]
+modulate = Color(1, 0.8762563, 0.50502527, 1)
+polygon = PackedVector2Array(-11, -11, 11, -11, 11, 11, -11, 11)
+
+[node name="Fame" type="Node2D" parent="." unique_id=635499744]
+
+[node name="Polygon2D5" type="Polygon2D" parent="Fame" unique_id=621308623]
+self_modulate = Color(0.7375, 0.7375, 0.7375, 1)
+polygon = PackedVector2Array(-11, -11, -13, -13, 13, -13, 11, -11)
+
+[node name="Polygon2D4" type="Polygon2D" parent="Fame" unique_id=1002941255]
+self_modulate = Color(0.7375, 0.7375, 0.7375, 1)
+rotation = 1.5707964
+polygon = PackedVector2Array(-11, -11, -13, -13, 13, -13, 11, -11)
+
+[node name="Polygon2D3" type="Polygon2D" parent="Fame" unique_id=63397098]
+self_modulate = Color(0.7375, 0.7375, 0.7375, 1)
+rotation = 3.1415927
+polygon = PackedVector2Array(-11, -11, -13, -13, 13, -13, 11, -11)
+
+[node name="Polygon2D2" type="Polygon2D" parent="Fame" unique_id=1920514870]
+self_modulate = Color(0.7375, 0.7375, 0.7375, 1)
+rotation = -1.5707964
+polygon = PackedVector2Array(-11, -11, -13, -13, 13, -13, 11, -11)
+
+[node name="Checkmark" type="Sprite2D" parent="." unique_id=2089787365]
+visible = false
+scale = Vector2(0.028100785, 0.028100785)
+texture = ExtResource("2_l6mlh")
+
+[node name="X" type="Sprite2D" parent="." unique_id=614208572]
+scale = Vector2(0.028100785, 0.028100785)
+texture = ExtResource("3_sv5v5")
