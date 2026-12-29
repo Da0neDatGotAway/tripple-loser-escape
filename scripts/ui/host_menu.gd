@@ -26,7 +26,9 @@ func openHostGame():
 	
 	sessionMenu = lobbyMenuResource.instantiate()
 	sessionMenu.tubeClient = tubeClient
+	sessionMenu.settingsMenu = settings
 	add_child(sessionMenu)
+	settings.get_parent().move_child(settings, -1)
 	
 	tubeClient.create_session()
 
@@ -45,7 +47,9 @@ func openJoinGame():
 	
 	sessionMenu = lobbyMenuResource.instantiate()
 	sessionMenu.tubeClient = tubeClient
+	sessionMenu.settingsMenu = settings
 	add_child(sessionMenu)
+	settings.get_parent().move_child(settings, -1)
 	
 	tubeClient.join_session(sessionEntry.text)
 

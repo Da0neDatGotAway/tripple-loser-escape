@@ -209,6 +209,7 @@ text = "Laser Visuals - [url=\"https://www.gdquest.com/library/laser_2d/\"]GDQue
 fit_content = true
 
 [node name="Settings" type="ColorRect" parent="Container" unique_id=968293396]
+visible = false
 custom_minimum_size = Vector2(9999, 9999)
 layout_mode = 1
 anchors_preset = 8

@@ -14,6 +14,7 @@ var activeLevels: Array[int] = []
 
 var colors := [0,1,2]
 
+var inputPaused = false
 #Settings
 var settings := Settings.new()
 
@@ -86,6 +87,15 @@ func syncLevels(hostsLevels: Array[int]):
 				activeLevels.erase(level)
 				levelHolder.remove_child(nodeLevel)
 				nodeLevel.queue_free()
+
+func pauseInput():
+	inputPaused = true
+
+func resumeInput():
+	inputPaused = false
+	
+func getInputPaused() -> bool:
+	return inputPaused
 
 func hostGameConfiguration():
 	networkState = NetworkState.HOST

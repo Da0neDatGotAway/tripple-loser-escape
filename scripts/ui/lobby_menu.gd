@@ -2,6 +2,7 @@
 extends Control
 
 @export var tubeClient: TubeClient
+@export var settingsMenu: CanvasItem
 @export_category("local")
 @export var lobbyID: Button
 @export var playerList: CanvasItem
@@ -16,6 +17,11 @@ var noClient := true
 var playerHolder: Node2D = null
 
 var entryList: Dictionary[String, Node] = {}
+
+@onready var gameManager = get_tree().root.get_child(0)
+
+func _ready() -> void:
+	gameManager.pauseInput()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -63,7 +69,13 @@ func closeGame() -> void:
 	tubeClient.leave_session()
 	
 func toggleHide() -> void:
+	settingsMenu.hide()
 	if self.visible:
+		gameManager.resumeInput()
 		self.hide()
 		return
 	self.show()
+	gameManager.pauseInput()
+	
+func settings() -> void:
+	settingsMenu.show()

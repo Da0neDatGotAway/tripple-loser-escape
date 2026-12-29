@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://pwt1a3kh7tfv"]
 
-[ext_resource type="Script" uid="uid://vos5ag2yeuu" path="res://nodes/ui/player_entry.gd" id="1_s7xkr"]
+[ext_resource type="Script" uid="uid://vos5ag2yeuu" path="res://scripts/ui/player_entry.gd" id="1_s7xkr"]
 
 [node name="PlayerEntry" type="PanelContainer" unique_id=1649810712 node_paths=PackedStringArray("playerName")]
 custom_minimum_size = Vector2(0, 100)

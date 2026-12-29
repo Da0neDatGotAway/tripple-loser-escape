@@ -24,5 +24,5 @@ func _on_body_entered(object: Node2D):
 		triggered = true
 		trigger(body)
 
-func trigger(body: RigidBody2D):
+func trigger(_body: RigidBody2D):
 	return

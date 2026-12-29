@@ -18,72 +18,98 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.2864583, 0.2864583, 0.2864583, 0.32941177)
 script = ExtResource("1_61hxw")
-lobbyID = NodePath("Panel/LobbyID")
-playerList = NodePath("Panel/PlayerList/VBoxContainer/HboxPlayerList")
+lobbyID = NodePath("PanelContainer/Panel/Panel/LobbyID")
+playerList = NodePath("PanelContainer/Panel/PlayerList/VBoxContainer/HboxPlayerList")
 playerEntry = ExtResource("2_heryv")
 playerLabelStartText = "("
-PlayerLabel = NodePath("Panel/PlayerList/VBoxContainer/PlayerCount")
+PlayerLabel = NodePath("PanelContainer/Panel/PlayerList/VBoxContainer/PlayerCount")
 playerLabelEndText = "/3)"
 
-[node name="Panel" type="VBoxContainer" parent="." unique_id=1980706189]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1735423887]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
+offset_left = 49849.5
+offset_top = 49878.0
+offset_right = 50149.5
+offset_bottom = 50121.0
+
+[node name="Panel" type="VBoxContainer" parent="PanelContainer" unique_id=1980706189]
+layout_mode = 2
+
+[node name="TopButtons" type="Panel" parent="PanelContainer/Panel" unique_id=1731577831]
+custom_minimum_size = Vector2(300, 35)
+layout_mode = 2
+
+[node name="ResumeButton" type="Button" parent="PanelContainer/Panel/TopButtons" unique_id=1390459300]
+layout_mode = 1
+anchors_preset = 4
 anchor_top = 0.5
-anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -41.5
-offset_top = -29.0
-offset_right = 41.5
-offset_bottom = 29.0
-grow_horizontal = 2
+offset_left = 3.0
+offset_top = -15.5
+offset_right = 73.0
+offset_bottom = 15.5
 grow_vertical = 2
-
-[node name="TopButtons" type="HBoxContainer" parent="Panel" unique_id=1225458554]
-layout_mode = 2
-
-[node name="ResumeButton" type="Button" parent="Panel/TopButtons" unique_id=1390459300]
-layout_mode = 2
 text = "Resume"
 
-[node name="SettingButton" type="MenuButton" parent="Panel/TopButtons" unique_id=1299735157]
-layout_mode = 2
+[node name="SettingButton" type="Button" parent="PanelContainer/Panel/TopButtons" unique_id=153509225]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -73.0
+offset_top = -15.5
+offset_right = -3.0
+offset_bottom = 15.5
+grow_horizontal = 0
+grow_vertical = 2
 text = "Settings"
-item_count = 1
-popup/item_0/text = "(Unimplemented)"
-popup/item_0/id = 0
 
-[node name="Label" type="Label" parent="Panel" unique_id=105129096]
+[node name="Label" type="Label" parent="PanelContainer/Panel" unique_id=105129096]
 layout_mode = 2
 text = "Lobby ID:"
 horizontal_alignment = 1
 
-[node name="LobbyID" type="Button" parent="Panel" unique_id=407962122]
+[node name="Panel" type="Control" parent="PanelContainer/Panel" unique_id=1830089455]
+custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
+
+[node name="LobbyID" type="Button" parent="PanelContainer/Panel/Panel" unique_id=407962122]
+custom_maximum_size = Vector2(200, -1)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_right = 100.0
+offset_bottom = 31.0
+grow_horizontal = 2
 tooltip_text = "Click to copy"
 theme_override_constants/outline_size = 4
 text = "Loading..."
 script = ExtResource("2_ujb4j")
 
-[node name="PlayerList" type="PanelContainer" parent="Panel" unique_id=2117525769]
+[node name="PlayerList" type="PanelContainer" parent="PanelContainer/Panel" unique_id=2117525769]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Panel/PlayerList" unique_id=1014432736]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/Panel/PlayerList" unique_id=1014432736]
 layout_mode = 2
 
-[node name="HboxPlayerList" type="HBoxContainer" parent="Panel/PlayerList/VBoxContainer" unique_id=1274137330]
+[node name="HboxPlayerList" type="HBoxContainer" parent="PanelContainer/Panel/PlayerList/VBoxContainer" unique_id=1274137330]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 
-[node name="PlayerCount" type="Label" parent="Panel/PlayerList/VBoxContainer" unique_id=2137410364]
+[node name="PlayerCount" type="Label" parent="PanelContainer/Panel/PlayerList/VBoxContainer" unique_id=2137410364]
 layout_mode = 2
 text = "LOADING"
 horizontal_alignment = 1
 
-[node name="ExitButton" type="Button" parent="Panel" unique_id=1397449947]
+[node name="ExitButton" type="Button" parent="PanelContainer/Panel" unique_id=1397449947]
 layout_mode = 2
 text = "Exit To Menu"
 
-[connection signal="pressed" from="Panel/TopButtons/ResumeButton" to="." method="toggleHide"]
-[connection signal="pressed" from="Panel/ExitButton" to="." method="closeGame"]
+[connection signal="pressed" from="PanelContainer/Panel/TopButtons/ResumeButton" to="." method="toggleHide"]
+[connection signal="pressed" from="PanelContainer/Panel/TopButtons/SettingButton" to="." method="settings"]
+[connection signal="pressed" from="PanelContainer/Panel/ExitButton" to="." method="closeGame"]

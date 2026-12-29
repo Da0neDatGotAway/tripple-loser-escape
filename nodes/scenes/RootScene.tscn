@@ -40,9 +40,6 @@ laserColors = Array[Color]([Color(1.7770933, 0.15628405, 0, 1), Color(0, 0.823, 
 [node name="Container" parent="MainMenu" index="0" unique_id=381207599 node_paths=PackedStringArray("tubeClient")]
 tubeClient = NodePath("../../TubeClient")
 
-[node name="Settings" parent="MainMenu/Container" index="1" unique_id=968293396]
-visible = false
-
 [connection signal="error_raised" from="TubeClient" to="." method="connectionError"]
 [connection signal="peer_connected" from="TubeClient" to="." method="peerConnected"]
 [connection signal="peer_connected" from="TubeClient" to="MainMenu/Container" method="peerConnected"]

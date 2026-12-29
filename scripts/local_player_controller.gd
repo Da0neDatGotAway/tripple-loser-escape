@@ -18,32 +18,33 @@ extends Node2D
 @onready var groundDetection := $"../PlayerRigidbody/JumpBox"
 @onready var laser := $LaserRotationController
 
-@onready var settings = get_tree().root.get_child(0).settings
+@onready var gameManager = get_tree().root.get_child(0)
 var firing = false
 
 func _process(delta: float) -> void:
 	var mouseDir: Vector2 = get_global_mouse_position() - laser.laser_transform.global_position
 	laser.drag = move_toward(laser.drag, 0, resistanceFalloff * delta)
-	laser.targetRotation = Vector2.RIGHT.angle_to(mouseDir)
-	if settings.toggleLaser:
-		if Input.is_action_just_pressed("fire_1"):
+	if !gameManager.getInputPaused():
+		laser.targetRotation = Vector2.RIGHT.angle_to(mouseDir)
+	if gameManager.settings.toggleLaser:
+		if is_action_just_pressed("fire_1"):
 			firing = !firing
 	else:
-		firing = Input.is_action_pressed("fire_1")
+		firing = is_action_pressed("fire_1")
 	#update visuals
 	laser.laser_transform.emmitting = firing
 
 func _physics_process(delta: float) -> void:
 	var wishDir := 0.0
 	var grounded := true
-	if Input.is_action_pressed("move_left"):
+	if is_action_pressed("move_left"):
 		wishDir -= 1
-	if Input.is_action_pressed("move_right"):
+	if is_action_pressed("move_right"):
 		wishDir += 1
 	
 	if isOnGround():
 		playerBody.linear_velocity = playerBody.linear_velocity.move_toward(Vector2.ZERO, friction * delta)
-		if Input.is_action_just_pressed("jump"):
+		if is_action_just_pressed("jump"):
 			playerBody.apply_force(-jumpForce * playerBody.global_transform.y)
 	else:
 		grounded = false
@@ -65,4 +66,14 @@ func isOnGround() -> bool:
 		for body in groundDetection.get_overlapping_bodies():
 			if body != playerBody:
 				return true
+	return false
+
+func is_action_pressed(action: String) -> bool:
+	if !gameManager.getInputPaused():
+		return Input.is_action_pressed(action)
+	return false
+		
+func is_action_just_pressed(action: String) -> bool:
+	if !gameManager.getInputPaused():
+		return Input.is_action_just_pressed(action)
 	return false

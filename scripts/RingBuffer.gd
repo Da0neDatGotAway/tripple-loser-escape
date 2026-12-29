@@ -33,7 +33,7 @@ func _produce_extra(frame:Array):
 	buf[head] = second_frame
 	head = _increment(head)
 
-func _interpolate(from:Array, to:Array, percentage:float) -> Array:
+func _interpolate(from:Array, _to:Array, _percentage:float) -> Array:
 	return from
 
 func _increment(index:int)->int:
