@@ -25,6 +25,17 @@ polygon = PackedVector2Array(-544, -289, -544, 224, 512, 224, 512, -288, 128, -2
 [node name="MeshInstance2D" type="CollisionPolygon2D" parent="Geometry/Collider" unique_id=1507694029]
 polygon = PackedVector2Array(-544, -289, -544, 224, 512, 224, 512, -288, 128, -288, 128, -352, 576, -352, 576, 288, -608, 288, -608, -352, -128, -352, -128, -288)
 
+[node name="StaticBody2D" type="StaticBody2D" parent="Geometry" unique_id=2080458206]
+
+[node name="Polygon2D" type="Polygon2D" parent="Geometry/StaticBody2D" unique_id=2105690799]
+texture_repeat = 2
+texture = ExtResource("1_p0cei")
+texture_scale = Vector2(4, 4)
+polygon = PackedVector2Array(-352, 128, -416, 128, -416, 64, -352, 64, -352, -224, -288, -224, -288, 128)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Geometry/StaticBody2D" unique_id=1356297699]
+polygon = PackedVector2Array(-416, 128, -416, 64, -352, 64, -352, -224, -288, -224, -288, 128)
+
 [node name="Door" parent="." unique_id=881792178 instance=ExtResource("2_t0ume")]
 position = Vector2(0, -320)
 
@@ -41,7 +52,7 @@ shape = SubResource("RectangleShape2D_p0cei")
 debug_color = Color(0, 0.5950001, 0.7, 0)
 
 [node name="OutputLocation" type="Node2D" parent="WorldTelpeportTrigger" unique_id=2028021762]
-position = Vector2(0, -2268)
+position = Vector2(-224, -2031)
 
 [node name="LaserReciever" parent="." unique_id=1854019346 instance=ExtResource("4_0he46")]
 position = Vector2(151, -280)
