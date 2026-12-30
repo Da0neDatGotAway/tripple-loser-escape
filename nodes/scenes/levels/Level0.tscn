@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://djuug6x7pvux6" path="res://scripts/triggers/teleport_trigger.gd" id="1_keb76"]
 [ext_resource type="Texture2D" uid="uid://bnhwb3rnceswx" path="res://addons/godot-prototype-texture/PNG/checker_512x512/checker_white_512x512.png" id="1_p0cei"]
+[ext_resource type="Texture2D" uid="uid://b6huga0g2cqmw" path="res://addons/godot-prototype-texture/PNG/grid_512x512/grid_pink_512x512.png" id="1_q11vn"]
 [ext_resource type="PackedScene" uid="uid://bmjvhl316cws4" path="res://nodes/components/door.tscn" id="2_t0ume"]
 [ext_resource type="PackedScene" uid="uid://cffbqsmkteb03" path="res://nodes/components/laser_reciever.tscn" id="4_0he46"]
 [ext_resource type="PackedScene" uid="uid://b7dhfbcot86v3" path="res://nodes/components/counter_component.tscn" id="5_iil46"]
@@ -11,6 +12,29 @@
 size = Vector2(127744, 79616)
 
 [node name="Level0" type="Node2D" unique_id=656082085]
+
+[node name="PinJoint2D" type="PinJoint2D" parent="." unique_id=385150513]
+position = Vector2(-384, 128)
+node_a = NodePath("../Geometry/StaticBody2D")
+node_b = NodePath("../PhysicsFlap")
+angular_limit_enabled = true
+angular_limit_upper = 1.5707964
+
+[node name="PhysicsFlap" type="RigidBody2D" parent="." unique_id=237640265]
+position = Vector2(-384, 120)
+mass = 15.0
+linear_damp = 3.0
+angular_damp_mode = 1
+angular_damp = 8.0
+
+[node name="Polygon2D" type="Polygon2D" parent="PhysicsFlap" unique_id=1419310262]
+texture_repeat = 2
+texture = ExtResource("1_q11vn")
+texture_scale = Vector2(16, 16)
+polygon = PackedVector2Array(-15.52242, 2.0487, 16.47758, 2.0487, 16.47758, 102.0487, -15.52242, 102.0487)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="PhysicsFlap" unique_id=1611597892]
+polygon = PackedVector2Array(-15.52242, 2.0487, 16.47758, 2.0487, 16.47758, 102.0487, -15.52242, 102.0487)
 
 [node name="Geometry" type="Node2D" parent="." unique_id=109491753]
 
@@ -47,7 +71,7 @@ triggerOnce = true
 localPlayerOnly = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WorldTelpeportTrigger" unique_id=2033955657]
-position = Vector2(612, -4671)
+position = Vector2(784, -4511)
 shape = SubResource("RectangleShape2D_p0cei")
 debug_color = Color(0, 0.5950001, 0.7, 0)
 
